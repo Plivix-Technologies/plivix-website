@@ -493,7 +493,7 @@ const en = {
   legal: {
     privacy: "Privacy Policy",
     terms: "Terms of Service",
-    updated: "Last updated: November 2026",
+    updated: "Last updated: 15 December 2026",
   },
   notFound: { title: "Page not found", text: "The page you are looking for does not exist or has moved.", home: "Back to home" },
   pages: {
@@ -1069,7 +1069,7 @@ const bn = {
   legal: {
     privacy: "গোপনীয়তা নীতি",
     terms: "সেবার শর্তাবলি",
-    updated: "সর্বশেষ হালনাগাদ: নভেম্বর ২০২৬",
+    updated: "সর্বশেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬",
   },
   notFound: { title: "পেজ পাওয়া যায়নি", text: "আপনি যে পেজটি খুঁজছেন সেটি নেই অথবা সরানো হয়েছে।", home: "হোমে ফিরুন" },
   pages: {

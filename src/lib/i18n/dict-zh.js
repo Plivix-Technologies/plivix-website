@@ -487,7 +487,7 @@ export const zh = {
   legal: {
     privacy: "隐私政策",
     terms: "服务条款",
-    updated: "最后更新：2026 年 11 月",
+    updated: "最后更新：2026 年 12 月 15 日",
   },
   notFound: { title: "页面未找到", text: "您访问的页面不存在或已被移动。", home: "返回首页" },
   pages: {
