@@ -18,7 +18,7 @@ export const de = {
       "Entwickeln Sie mobile Apps?",
       "Wie lange dauert ein ERP?"
     ],
-    note: "AI-Antworten können falsch sein. Für ein neues Projekt nutzen Sie bitte das Kontaktformular."
+    note: "KI-Antworten können falsch sein. Für ein neues Projekt nutzen Sie bitte das Kontaktformular."
   },
   brandV2: {
     left: "Software-Studio",
@@ -74,7 +74,7 @@ export const de = {
       "Website",
       "Webanwendung",
       "Mobile App",
-      "AI-Automatisierung",
+      "KI-Automatisierung",
       "Daten & Analytics",
       "Etwas anderes"
     ],
@@ -103,7 +103,7 @@ export const de = {
     lead: "Noch eine Frage offen? Schreiben Sie uns, ein Senior Engineer antwortet."
   },
   footer: {
-    tagline: "ERP-, Web-, Mobile- und AI-Software für Unternehmen weltweit."
+    tagline: "ERP-, Web-, Mobile- und KI-Software für Unternehmen weltweit."
   },
   footerV2: {
     tag: "Plivix Technologies · Software-Studio",
@@ -136,10 +136,10 @@ export const de = {
       "zum ERP",
       "zur Website",
       "zur App",
-      "zum AI-Agenten"
+      "zum KI-Agenten"
     ],
-    aria: "Von der Idee zum Launch: ERP-Systeme, Websites, Apps und AI-Agenten.",
-    sub: "Wir gestalten und entwickeln ERP-Systeme, Websites, Apps und AI-Automatisierung, vom ersten Gespräch bis zum Launch. Der Code gehört Ihnen.",
+    aria: "Von der Idee zum Launch: ERP-Systeme, Websites, Apps und KI-Agenten.",
+    sub: "Wir gestalten und entwickeln ERP-Systeme, Websites, Apps und KI-Automatisierung, vom ersten Gespräch bis zum Launch. Der Code gehört Ihnen.",
     cta: "Projekt starten",
     work: "Unsere Arbeiten",
     drag: "Ziehen und entdecken"

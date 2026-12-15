@@ -1,5 +1,15 @@
 import { ar } from "./dict-ar";
 import { zh } from "./dict-zh";
+import { de } from "./dict-de";
+import { fr } from "./dict-fr";
+import { es } from "./dict-es";
+import { it } from "./dict-it";
+import { pt } from "./dict-pt";
+import { nl } from "./dict-nl";
+import { pl } from "./dict-pl";
+import { bg } from "./dict-bg";
+import { ro } from "./dict-ro";
+import { el } from "./dict-el";
 
 /**
  * UI copy, English + Bengali (Arabic and Chinese live in dict-ar.js / dict-zh.js). CMS-managed content (services, projects,
@@ -1159,4 +1169,4 @@ const bn = {
   },
 };
 
-export const dictionaries = { en, bn, ar, zh };
+export const dictionaries = { en, de, fr, es, it, pt, nl, pl, bg, ro, el, bn, ar, zh };
