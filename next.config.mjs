@@ -17,10 +17,19 @@ const nextConfig = {
     webpackMemoryOptimizations: true,
   },
   // Pages taken down: send old links somewhere useful instead of a 404.
+  // The old inner pages (pre-redesign copy, still indexed by search engines
+  // with out-of-date company details) move permanently to the matching
+  // section of the home page. /about and /contact are real pages again, and
+  // case studies (/portfolio/<slug>) stay.
   async redirects() {
     return [
-      { source: "/team", destination: "/", permanent: false },
-      { source: "/pricing", destination: "/#contact-form", permanent: false },
+      { source: "/team", destination: "/", permanent: true },
+      { source: "/pricing", destination: "/#contact-form", permanent: true },
+      { source: "/services", destination: "/#services", permanent: true },
+      { source: "/solutions", destination: "/#services", permanent: true },
+      { source: "/products", destination: "/#services", permanent: true },
+      { source: "/portfolio", destination: "/#work", permanent: true },
+      { source: "/internships", destination: "/", permanent: true },
     ];
   },
   async headers() {

@@ -15,10 +15,10 @@ export const defaultSiteSettings = {
   // older per-country numbers, no longer shown
   phone_bd: "",
   phone_pk: "",
+  // the profiles that exist (same as the CMS); also the schema's sameAs
   socials: {
     linkedin: "https://www.linkedin.com/company/plivix",
-    instagram: "https://www.instagram.com/plivix.technologies/",
-    x: "https://x.com/plivix_tech",
-    upwork: "https://www.upwork.com/agencies/1814949357398654976/",
+    instagram: "https://www.instagram.com/plivix_tech/",
+    tiktok: "https://www.tiktok.com/@plivix.tech",
   },
 };

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useLenis } from "lenis/react";
+import { COMPANY } from "@/lib/site/company";
 import { useI18n } from "@/components/I18nProvider";
 import { useSiteSettings } from "@/components/SiteSettingsContext";
 import { getSocialLinkEntries } from "@/lib/siteSocials";
@@ -20,7 +21,8 @@ const STUDIO = [
   ["/", "home"],
   ["/#work", "work"],
   ["/#services", "services"],
-  ["/#contact", "contact"],
+  ["/about", "about"],
+  ["/contact", "contact"],
 ];
 
 export default function SiteFooter({ photos = [] }) {
@@ -28,7 +30,6 @@ export default function SiteFooter({ photos = [] }) {
   const settings = useSiteSettings();
   const lenis = useLenis();
   const socials = getSocialLinkEntries(settings?.socials || {});
-  const phones = settings?.phone ? [settings.phone] : [];
 
   const toTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -96,29 +97,28 @@ export default function SiteFooter({ photos = [] }) {
 
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">{t("footerV2.contact")}</p>
-            {settings?.contact_email ? (
-              <a href={`mailto:${settings.contact_email}`} className="mt-4 block text-[15px] text-white outline-none hover:text-[#d4cbff] focus-visible:underline">
-                {settings.contact_email}
+            {/* the official company facts (lib/site/company.js), identical on every page */}
+            <a href={COMPANY.emailHref} className="mt-4 block text-[15px] text-white outline-none hover:text-[#d4cbff] focus-visible:underline">
+              {COMPANY.email}
+            </a>
+            <a href={COMPANY.phoneHref} dir="ltr" className="mt-1.5 block text-[14px] text-white/70 outline-none hover:text-white focus-visible:underline">
+              {COMPANY.phone}
+            </a>
+            <address className="mt-4 not-italic">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                className="block text-[14px] leading-relaxed text-white/70 outline-none transition-colors hover:text-white focus-visible:underline"
+              >
+                {COMPANY.street}
+                <br />
+                {COMPANY.locality}, {COMPANY.region}
+                <br />
+                {COMPANY.postcode}, {COMPANY.country}
               </a>
-            ) : null}
-            {settings?.address ? (
-              <address className="mt-4 not-italic">
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.address.replace(/\s*\n\s*/g, ", "))}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  dir="ltr"
-                  className="block whitespace-pre-line text-[14px] leading-relaxed text-white/70 outline-none transition-colors hover:text-white focus-visible:underline"
-                >
-                  {settings.address}
-                </a>
-              </address>
-            ) : null}
-            {phones.map((p) => (
-              <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} dir="ltr" className="mt-1.5 block text-[14px] text-white/70 outline-none hover:text-white focus-visible:underline">
-                {p}
-              </a>
-            ))}
+            </address>
             <div className="mt-6">
               <CtaPair href="/#contact">{t("nav.talk")}</CtaPair>
             </div>
@@ -126,6 +126,11 @@ export default function SiteFooter({ photos = [] }) {
         </div>
 
         <div className="mx-auto mt-[clamp(40px,5vw,64px)] flex max-w-[1240px] flex-wrap items-center justify-between gap-4 border-t border-white/10 px-[clamp(20px,5vw,72px)] py-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
+          <p dir="ltr" className="w-full normal-case tracking-[0.04em] text-white/55">
+            {COMPANY.name} · {COMPANY.address} ·{" "}
+            <a href={COMPANY.phoneHref} className="hover:text-white">{COMPANY.phone}</a> ·{" "}
+            <a href={COMPANY.emailHref} className="hover:text-white">{COMPANY.email}</a>
+          </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="normal-case tracking-[0.04em]">© {settings?.parent_company || "Ai tech & touch"}. {t("footerV2.rights")}</span>
             <Link href="/privacy" className="hover:text-white">

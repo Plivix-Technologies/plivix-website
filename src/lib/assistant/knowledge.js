@@ -6,6 +6,7 @@ import {
   getTeam,
 } from "@/lib/supabase/queries";
 import { dictionaries } from "@/lib/i18n/dictionary";
+import { COMPANY } from "@/lib/site/company";
 
 /**
  * Everything the assistant knows about Plivix, as small self-contained
@@ -45,7 +46,7 @@ export async function buildKnowledge() {
   const brand = en.pages?.about?.brand;
   add(
     "About Plivix",
-    `Plivix Technologies is a UK-based software studio (Blackburn, Lancashire), part of ${settings?.parent_company || "Ai tech & touch"}. It designs and builds ERP and business systems, websites, web apps, mobile apps, AI automation and data analytics, from the first call to launch day, for clients worldwide. The client owns the source code. ${clean(en.heroV2?.lead)}`
+    `${COMPANY.name} is a software company based in ${COMPANY.headquarters}. It designs and builds custom ERP systems, websites, mobile apps and AI automation for growing businesses, from the first call to launch day, and clients own the source code. Founded in ${COMPANY.founded} by ${COMPANY.founder}. Products: ${COMPANY.products.join(", ")}. Markets served: ${COMPANY.markets}. ${clean(en.heroV2?.sub)}`
   );
   if (brand)
     add(
@@ -53,10 +54,9 @@ export async function buildKnowledge() {
       `${brand.body} ${brand.parts.map((p) => `${p.k} = ${p.t} (${p.d})`).join(" ")} Motto: ${brand.motto} Pronounced "ply-vix".`
     );
 
-  const addr = clean(settings?.address);
   add(
     "Contact",
-    `Email ${settings?.contact_email || "contact@plivix-tech.com"}.${settings?.phone ? ` Phone: ${settings.phone}.` : ""}${addr ? ` Office: ${addr}.` : ""} Use the contact form on the home page (Start a project) to begin; the team replies within one working day.`
+    `Email ${COMPANY.email}. Phone ${COMPANY.phone}. Address: ${COMPANY.address}. Use the contact form (Start a project) or the Contact page (${COMPANY.url}/contact); the team replies within one working day.`
   );
   const socials = Object.entries(settings?.socials || {}).filter(([, v]) => v);
   if (socials.length) add("Social links", socials.map(([k, v]) => `${k}: ${v}`).join(", "));

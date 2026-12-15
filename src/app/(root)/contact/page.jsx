@@ -1,311 +1,101 @@
-"use client";
+import ContactForm from "@/components/site/home/ContactForm";
+import { COMPANY } from "@/lib/site/company";
 
-import { useEffect, useMemo, useState } from "react";
-import emailjs from "emailjs-com";
-import { useSiteSettings } from "@/components/SiteSettingsContext";
-import { useI18n } from "@/components/I18nProvider";
+/* Contact: the official address, phone and email as plain text, a map of
+   the office and the enquiry form. The company entity (same @id) is in the
+   root layout; this page adds a ContactPage that points to it. */
 
-const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_h5px9eg";
-const EMAILJS_TEMPLATE_OWNER = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_OWNER || "template_s7qxn9l";
-const EMAILJS_TEMPLATE_SENDER = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_SENDER || "template_4rnbj33";
-const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "fnuDw7BBMoDaMZA6t";
+const title = "Contact Plivix Technologies | Blackburn, Lancashire, UK";
+const description =
+  "Contact Plivix Technologies, 1A Edmundson Street, Blackburn, Lancashire, BB2 1QN, United Kingdom. Call +44 7878 361409 or email contact@plivix-tech.com.";
+
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: "/contact" },
+  openGraph: { title, description, url: `${COMPANY.url}/contact`, locale: "en_GB", type: "website" },
+  twitter: { title, description },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": `${COMPANY.url}/contact#webpage`,
+  url: `${COMPANY.url}/contact`,
+  name: title,
+  description,
+  inLanguage: "en-GB",
+  about: { "@id": COMPANY.id },
+  mainEntity: { "@id": COMPANY.id },
+  isPartOf: { "@id": `${COMPANY.url}/#website` },
+};
+
+const LABEL = "font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-fg-subtle)]";
+const LINK = "underline decoration-[var(--color-line-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]";
+// keyless Google Maps embed (www.google.com/maps?… refuses to be framed)
+const MAP = `https://maps.google.com/maps?q=${encodeURIComponent(`${COMPANY.street}, ${COMPANY.locality}, ${COMPANY.postcode}, ${COMPANY.country}`)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
 export default function ContactPage() {
-  const site = useSiteSettings();
-  const { t } = useI18n();
-  const SERVICE_OPTIONS = t("contact.serviceOpts");
-  const BUDGETS = t("contact.budgetOpts");
-  const contactMethods = useMemo(() => {
-    const email = site.contact_email?.trim() || "contact@plivix-tech.com";
-    const hours = site.hours?.trim() || t("loc.hours");
-    const locLine = site.location_tagline?.trim() || t("loc.tagline");
-    const addr = site.address?.trim();
-    const locationValue = addr ? `${locLine}\n\n${addr}` : locLine;
-    const tel = (n) => `tel:${String(n).replace(/[^+\d]/g, "")}`;
-    return [
-      { label: t("contact.email"), value: email, href: `mailto:${email}` },
-      ...(site.phone_bd ? [{ label: `${t("loc.phone")} · ${t("loc.bd")}`, value: site.phone_bd, href: tel(site.phone_bd) }] : []),
-      ...(site.phone_pk ? [{ label: `${t("loc.phone")} · ${t("loc.pk")}`, value: site.phone_pk, href: tel(site.phone_pk) }] : []),
-      { label: t("contact.hours"), value: hours },
-      { label: t("contact.location"), value: locationValue },
-    ];
-  }, [site, t]);
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    phone: "",
-    budget: "",
-    service: "",
-    message: "",
-  });
-  const [status, setStatus] = useState({ loading: false, submitted: false, error: null });
-
-  // Prefill from ?service=erp / ?plan=erp-suite links on the site.
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    const plan = q.get("plan");
-    const svc = q.get("service");
-    const idx = svc === "erp" || plan === "erp-suite" || plan === "enterprise" ? 0 : plan === "website" ? 1 : plan === "app" ? 3 : -1;
-    if (idx >= 0) setFormData((d) => (d.service ? d : { ...d, service: SERVICE_OPTIONS[idx] }));
-    const product = q.get("product");
-    const tag = plan ? `[Plan: ${plan}]` : product ? `[Demo: Plivix ${product.toUpperCase()}]` : "";
-    if (tag) setFormData((d) => (d.message ? d : { ...d, message: `${tag}
-` }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const onChange = (e) => {
-    setFormData((d) => ({ ...d, [e.target.name]: e.target.value }));
-  };
-  const pick = (name) => (value) => setFormData((d) => ({ ...d, [name]: d[name] === value ? "" : value }));
-  const contactEmail = site.contact_email?.trim() || "contact@plivix-tech.com";
-
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-
-    setStatus({ loading: true, submitted: false, error: null });
-    try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_OWNER,
-        formData,
-        EMAILJS_PUBLIC_KEY
-      );
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_SENDER,
-        {
-          name: formData.name,
-          email: formData.email,
-          title: formData.service,
-        },
-        EMAILJS_PUBLIC_KEY
-      );
-      setStatus({ loading: false, submitted: true, error: null });
-    } catch (error) {
-      setStatus({ loading: false, submitted: false, error: t("contact.error") });
-    }
-  };
-
   return (
-    <div className="section-gradient pt-32 md:pt-40">
-      <section className="section-gradient-alt container-edge pb-16 md:pb-24">
-        <div className="eyebrow mb-6 flex items-center gap-3">
-          <span className="w-8 h-px bg-[var(--color-fg-muted)]" />
-          <span>{t("contact.eyebrow")}</span>
-        </div>
-        <h1 className="heading-xl text-[var(--color-fg)] max-w-[18ch]">
-          {t("contact.h1a")}{" "}
-          <span className="italic text-heading-accent">{t("contact.h1b")}</span>.
-        </h1>
-        <p className="mt-10 max-w-[56ch] text-lg text-[var(--color-fg-muted)] leading-relaxed">
-          {t("contact.lead")}
-        </p>
-      </section>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <section lang="en-GB" className="px-[clamp(20px,5vw,72px)] pt-[clamp(120px,14vw,180px)]">
+        <div className="mx-auto max-w-[1240px]">
+          <p className={LABEL}>Contact</p>
+          <h1 className="mt-4 font-[family-name:var(--font-heading)] text-[clamp(40px,6vw,84px)] font-semibold leading-[0.98] tracking-[-0.05em]">
+            Contact Plivix Technologies
+          </h1>
 
-      <section className="section-gradient-warm container-edge pb-32 md:pb-48 border-t border-[var(--color-line)] pt-16 md:pt-24">
-        <div className="grid grid-cols-12 gap-10 md:gap-16">
-          {/* Form */}
-          <div className="col-span-12 md:col-span-8">
-            {status.submitted ? (
-              <div role="status" className="border border-[var(--color-line-strong)] rounded-2xl p-8 md:p-12">
-                <div className="w-12 h-12 rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] flex items-center justify-center text-xl mb-6" aria-hidden>
-                  ✓
+          <div className="mt-[clamp(32px,5vw,56px)] grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+            <address className="not-italic">
+              <dl className="border-t border-[var(--color-line)]">
+                <div className="border-b border-[var(--color-line)] py-5">
+                  <dt className={LABEL}>Address</dt>
+                  <dd className="mt-2 text-[17px] leading-relaxed text-[var(--color-fg)]">
+                    {COMPANY.name}
+                    <br />
+                    {COMPANY.street}
+                    <br />
+                    {COMPANY.locality}, {COMPANY.region}
+                    <br />
+                    {COMPANY.postcode}
+                    <br />
+                    {COMPANY.country}
+                  </dd>
                 </div>
-                <div className="font-display text-3xl md:text-4xl text-[var(--color-fg)] mb-4">
-                  {t("contact.sent")}
+                <div className="border-b border-[var(--color-line)] py-5">
+                  <dt className={LABEL}>Phone</dt>
+                  <dd className="mt-2 text-[17px] text-[var(--color-fg)]">
+                    <a href={COMPANY.phoneHref} dir="ltr" className={LINK}>
+                      {COMPANY.phone}
+                    </a>
+                  </dd>
                 </div>
-                <p className="text-[var(--color-fg-muted)] max-w-[48ch]">
-                  {t("contact.sentText")}
-                </p>
-                <p className="mt-6 font-mono text-xs text-[var(--color-fg-muted)]">{formData.email}</p>
-              </div>
-            ) : (
-              <form onSubmit={onSubmit} className="flex flex-col gap-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <Field
-                    label={t("contact.name")}
-                    name="name"
-                    autoComplete="name"
-                    value={formData.name}
-                    onChange={onChange}
-                    required
-                  />
-                  <Field
-                    label={t("contact.email")}
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    value={formData.email}
-                    onChange={onChange}
-                    required
-                  />
+                <div className="border-b border-[var(--color-line)] py-5">
+                  <dt className={LABEL}>Email</dt>
+                  <dd className="mt-2 text-[17px] text-[var(--color-fg)]">
+                    <a href={COMPANY.emailHref} className={LINK}>
+                      {COMPANY.email}
+                    </a>
+                  </dd>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <Field
-                    label={t("contact.company")}
-                    name="company"
-                    autoComplete="organization"
-                    value={formData.company}
-                    onChange={onChange}
-                  />
-                  <Field
-                    label={t("contact.phone")}
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    value={formData.phone}
-                    onChange={onChange}
-                  />
-                </div>
+              </dl>
+            </address>
 
-                <ChipGroup
-                  label={t("contact.service")}
-                  options={SERVICE_OPTIONS}
-                  value={formData.service}
-                  onPick={pick("service")}
-                />
-                <ChipGroup
-                  label={t("contact.budget")}
-                  options={BUDGETS}
-                  value={formData.budget}
-                  onPick={pick("budget")}
-                />
-
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="contact-message" className="eyebrow text-[var(--color-fg-muted)]">
-                    {t("contact.message")}
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    value={formData.message}
-                    onChange={onChange}
-                    rows={6}
-                    required
-                    className="bg-transparent border-b border-[var(--color-line-strong)] text-[var(--color-fg)] py-3 outline-none focus:border-[var(--color-accent)] transition-colors resize-none"
-                    placeholder={t("contact.placeholder")}
-                  />
-                </div>
-
-                {status.error && (
-                  <div role="alert" className="text-sm text-red-500">
-                    {status.error}{" "}
-                    <a href={`mailto:${contactEmail}`} className="underline">{contactEmail}</a>
-                  </div>
-                )}
-
-                <div className="pt-4">
-                  <button
-                    type="submit"
-                    disabled={status.loading}
-                    data-cursor="hover"
-                    className="inline-flex items-center gap-3 bg-[var(--color-accent)] text-[var(--color-on-accent)] px-8 py-4 rounded-full hover:bg-[var(--color-accent-hover)] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-                  >
-                    {status.loading ? t("contact.sending") : t("contact.send")}
-                    <span aria-hidden>→</span>
-                  </button>
-                </div>
-              </form>
-            )}
+            <div className="overflow-hidden rounded-[clamp(18px,2vw,26px)] border border-[var(--color-line)] bg-[var(--color-bg-elev)]">
+              <iframe
+                title={`Map: ${COMPANY.address}`}
+                src={MAP}
+                className="block h-[clamp(280px,32vw,420px)] w-full border-0"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
           </div>
-
-          {/* Contact info */}
-          <aside className="col-span-12 md:col-span-4 flex flex-col gap-10">
-            <div>
-              <div className="eyebrow text-[var(--color-fg-muted)] mb-6">
-                {t("contact.direct")}
-              </div>
-              <ul className="flex flex-col gap-5">
-                {contactMethods.map((m) => (
-                  <li key={m.label} className="border-t border-[var(--color-line)] pt-4">
-                    <div className="eyebrow text-[var(--color-fg-muted)] mb-1">
-                      {m.label}
-                    </div>
-                    {m.href ? (
-                      <a
-                        href={m.href}
-                        data-cursor="hover"
-                        className="text-[var(--color-fg)] underline-grow"
-                      >
-                        {m.value}
-                      </a>
-                    ) : (
-                      <span className="text-[var(--color-fg)] whitespace-pre-line">
-                        {m.value}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="border-t border-[var(--color-line)] pt-6">
-              <div className="eyebrow text-[var(--color-fg-muted)] mb-3">
-                {t("contact.next")}
-              </div>
-              <ol className="flex flex-col gap-3 text-sm text-[var(--color-fg)]">
-                {t("contact.steps").map((st, i) => (
-                  <li key={st}>
-                    <span className="text-[var(--color-accent)] font-mono mr-2">{String(i + 1).padStart(2, "0")}</span>
-                    {st}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </aside>
         </div>
       </section>
-    </div>
-  );
-}
 
-function ChipGroup({ label, options, value, onPick }) {
-  return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className="eyebrow text-[var(--color-fg-muted)] mb-3">{label}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((o) => {
-          const on = value === o;
-          return (
-            <button
-              key={o}
-              type="button"
-              aria-pressed={on}
-              data-cursor="hover"
-              onClick={() => onPick(o)}
-              className={`rounded-full border px-4 py-2.5 text-sm transition-colors ${
-                on
-                  ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-on-accent)]"
-                  : "border-[var(--color-line-strong)] text-[var(--color-fg)] hover:border-[var(--color-fg)]"
-              }`}
-            >
-              {o}
-            </button>
-          );
-        })}
-      </div>
-    </fieldset>
-  );
-}
-
-function Field({ label, name, type = "text", value, onChange, required, autoComplete }) {
-  const id = `contact-${name}`;
-  return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="eyebrow text-[var(--color-fg-muted)]">{label}</label>
-      <input
-        id={id}
-        type={type}
-        name={name}
-        autoComplete={autoComplete}
-        value={value}
-        onChange={onChange}
-        required={required}
-        className="bg-transparent border-b border-[var(--color-line-strong)] text-[var(--color-fg)] py-3 outline-none focus:border-[var(--color-accent)] transition-colors"
-      />
-    </div>
+      <ContactForm />
+    </>
   );
 }

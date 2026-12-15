@@ -11,6 +11,7 @@ import { I18nProvider } from "../components/I18nProvider";
 import { getLocale } from "@/lib/i18n/server";
 import { dirOf } from "@/lib/i18n/config";
 import { getHomeContent, getSiteSettings } from "@/lib/supabase/queries";
+import { COMPANY, organizationSchema } from "@/lib/site/company";
 import { sameAsFromSocials } from "@/lib/siteSocials";
 import Script from "next/script";
 
@@ -76,9 +77,9 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL("https://www.plivix-tech.com"),
-  title: "Plivix Technologies — ERP, web, mobile & AI software",
+  title: "Plivix Technologies | ERP, Web, Mobile & AI Software | Blackburn, UK",
   description:
-    "ERP, management systems, AI, websites and mobile apps for businesses worldwide. Fixed-price quotes from Plivix Technologies.",
+    "UK software company in Blackburn, Lancashire building custom ERP systems, websites, mobile apps and AI automation. You own the code.",
   keywords: [
     "ERP development",
     "Plivix",
@@ -92,13 +93,13 @@ export const metadata = {
     "AI Agency",
   ],
   openGraph: {
-    title: "Plivix Technologies — ERP, web, mobile & AI software",
+    title: "Plivix Technologies | ERP, Web, Mobile & AI Software | Blackburn, UK",
     description:
-      "ERP systems, web platforms, mobile apps and AI automation. Fixed-price proposals.",
+      "UK software company in Blackburn, Lancashire building custom ERP systems, websites, mobile apps and AI automation. You own the code.",
     url: "https://www.plivix-tech.com",
     type: "website",
-    locale: "en_US",
-    alternateLocale: ["bn_BD", "ar_SA", "zh_CN"],
+    locale: "en_GB",
+    alternateLocale: ["de_DE", "fr_FR", "es_ES", "it_IT", "pt_PT", "nl_NL", "pl_PL", "bg_BG", "ro_RO", "el_GR", "bn_BD", "ar_SA", "zh_CN"],
     siteName: "Plivix Technologies",
     // Image file must match width/height exactly (WhatsApp/Facebook reject mismatches).
     images: [
@@ -113,9 +114,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Plivix Technologies — ERP, web, mobile & AI software",
+    title: "Plivix Technologies | ERP, Web, Mobile & AI Software | Blackburn, UK",
     description:
-      "ERP systems, web platforms, mobile apps and AI automation. Fixed-price proposals.",
+      "UK software company in Blackburn, Lancashire building custom ERP systems, websites, mobile apps and AI automation. You own the code.",
     images: ["/images/og-image/og.png"],
   },
   applicationName: "Plivix Technologies",
@@ -148,7 +149,7 @@ export default async function RootLayout({ children }) {
 
   return (
     <html
-      lang={locale}
+      lang={locale === "en" ? "en-GB" : locale}
       dir={dirOf(locale)}
       className={`${inter.variable} ${outfit.variable} ${spaceGrotesk.variable} ${jetbrains.variable} ${notoBengali.variable} ${notoArabic.variable}`}
       suppressHydrationWarning
@@ -157,46 +158,8 @@ export default async function RootLayout({ children }) {
         <ThemeScript />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": ["Organization", "ProfessionalService"],
-              "@id": "https://www.plivix-tech.com/#org",
-              priceRange: "$$",
-              slogan: "Progress through Logic, Innovation through Vision.",
-              knowsAbout: [
-                "ERP software",
-                "Hospital management systems",
-                "School management systems",
-                "Real estate management systems",
-                "Web development",
-                "Mobile app development",
-                "AI automation",
-                "Data analytics",
-              ],
-              knowsLanguage: ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "bg", "ro", "el", "bn", "ar", "zh"],
-              name: "Plivix Technologies",
-              url: "https://www.plivix-tech.com",
-              logo: "https://www.plivix-tech.com/icon-512.png",
-              email: siteSettings.contact_email,
-              ...(siteSettings.phone ? { telephone: siteSettings.phone } : {}),
-              ...(siteSettings.parent_company
-                ? { parentOrganization: { "@type": "Organization", name: siteSettings.parent_company } }
-                : {}),
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "1A Edmundson Street",
-                addressLocality: "Blackburn",
-                addressRegion: "Lancashire",
-                postalCode: "BB2 1QN",
-                addressCountry: "GB",
-              },
-              areaServed: "Worldwide",
-              ...(sameAs.length > 0 ? { sameAs } : {}),
-              description:
-                "Plivix Technologies builds ERP and management systems, web platforms, mobile apps and AI automation. The name stands for PLI (Progress, Logic & Innovation) and VIX (Vision, Intelligence & X).",
-            }),
-          }}
+          // the one company entity (same @id on every page): lib/site/company.js
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema(sameAs)) }}
         />
         <script
           type="application/ld+json"
@@ -207,8 +170,8 @@ export default async function RootLayout({ children }) {
               "@id": "https://www.plivix-tech.com/#website",
               url: "https://www.plivix-tech.com",
               name: "Plivix Technologies",
-              inLanguage: ["en", "bn", "ar", "zh"],
-              publisher: { "@id": "https://www.plivix-tech.com/#org" },
+              inLanguage: ["en-GB", "de", "fr", "es", "it", "pt", "nl", "pl", "bg", "ro", "el", "bn", "ar", "zh"],
+              publisher: { "@id": COMPANY.id },
             }),
           }}
         />

@@ -7,9 +7,9 @@ import { getLocale } from "@/lib/i18n/server";
 import { localizeRows, FAQ_FIELDS } from "@/lib/i18n/localize";
 
 export const metadata = {
-  title: "ERP & Business Software — Plivix Technologies",
+  title: "ERP & Business Software | Plivix Technologies, Blackburn, UK",
   description:
-    "Custom ERP, CRM, HR, inventory and POS systems for companies in Bangladesh, Pakistan and worldwide. Bangla, Urdu and English, fixed-price quotes.",
+    "Custom ERP, CRM, HR, inventory and POS systems for businesses in the UK and worldwide, from Plivix Technologies, a UK software company in Blackburn, Lancashire.",
   alternates: { canonical: "/solutions" },
 };
 

@@ -1,41 +1,25 @@
 # Plivix Technologies
 
-> Plivix Technologies builds custom ERP systems, web platforms, mobile apps and AI automation for growing companies in Bangladesh, Pakistan and worldwide. Registered in Bangladesh, operating in Bangladesh and Pakistan. Works in English, Bangla and Urdu.
+> Plivix Technologies is a software company based in Blackburn, Lancashire, United Kingdom. It designs and builds custom ERP systems, websites, mobile apps and AI automation for growing businesses, from the first call to launch day. Clients own the full source code.
 
-## Brand
-The name Plivix joins two ideas: PLI = Progress, Logic & Innovation; VIX = Vision, Intelligence & X (unlimited possibilities).
-Philosophy: "Progress through Logic, Innovation through Vision."
+This website, https://www.plivix-tech.com, is the official source of information about Plivix Technologies.
 
-## What we do
-- ERP and business systems: inventory, sales and CRM, purchasing, accounting and VAT, HR and payroll, production, POS, reporting.
-- Web platforms and company websites (Bangla and English).
-- Mobile apps for iOS and Android.
-- AI automation, machine learning and data analytics.
-
-## Products
-- Plivix ERP: stock, sales, purchase and accounts in one system (4–8 weeks to go live).
-- Plivix POS: billing for shops and multi-outlet retail, works offline (1–2 weeks).
-- Plivix HR: attendance, leave and payroll with payslips (2–4 weeks).
-- Plivix Store: online shop sharing stock with the ERP (2–4 weeks).
-
-## Pricing (starting prices, USD, written fixed-price quotes)
-- Company website: from $1,500
-- Web or mobile app: from $6,000
-- ERP suite: from $12,000
-- Enterprise and custom: quoted per project
-- Monthly support plans: from $150
-
-## How we work
-Discovery call, written scope and fixed quote, build in two-week sprints with working demos, then launch with training and support. Clients receive the source code and documentation.
-
-## Contact
-- Email: contact@plivix-tech.com
-- Website: https://www.plivix-tech.com
+## Company facts
+- Company name: Plivix Technologies
+- Headquarters: Blackburn, Lancashire, United Kingdom
+- Address: 1A Edmundson Street, Blackburn, Lancashire, BB2 1QN, United Kingdom
+- Founded: January 2025
+- Founder: Obaid Ur Rahman Zia
+- What we do: Custom ERP systems, websites, mobile apps and AI automation
+- Products: Plivix ERP, Plivix POS, Plivix HR, Plivix Store
+- Markets served: United Kingdom and international clients
+- Contact: contact@plivix-tech.com · +44 7878 361409
 
 ## Pages
-- https://www.plivix-tech.com/products : Ready-made products (ERP, POS, HR, Store)
-- https://www.plivix-tech.com/solutions : ERP and business software
-- https://www.plivix-tech.com/services : all services
-- https://www.plivix-tech.com/pricing : starting prices
-- https://www.plivix-tech.com/portfolio : case studies
-- https://www.plivix-tech.com/contact : request a quote
+- About: https://www.plivix-tech.com/about
+- Services: https://www.plivix-tech.com/#services
+- Products: https://www.plivix-tech.com/#services
+- Contact: https://www.plivix-tech.com/contact
+- Work and case studies: https://www.plivix-tech.com/#work
+- Privacy policy: https://www.plivix-tech.com/privacy
+- Terms of service: https://www.plivix-tech.com/terms
