@@ -169,7 +169,7 @@ export default function SiteLoader() {
         className="absolute bottom-[clamp(20px,4vh,40px)] start-[clamp(20px,4vw,56px)] z-10 font-mono text-[11px] uppercase tracking-[0.16em] text-white/45"
         style={{ opacity: 0 }}
       >
-        Plivix Technologies — ©{new Date().getFullYear()}
+        Plivix Technologies — United Kingdom
       </div>
       <div className="absolute bottom-[clamp(14px,3vh,32px)] end-[clamp(20px,4vw,56px)] z-10 text-end text-white">
         <span ref={count} dir="ltr" className="block font-[family-name:var(--font-heading)] text-[clamp(56px,9vw,128px)] font-semibold leading-none tracking-[-0.05em] tabular-nums">

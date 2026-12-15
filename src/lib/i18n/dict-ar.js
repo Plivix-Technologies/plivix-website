@@ -203,7 +203,7 @@ export const ar = {
   },
   footerV2: {
     "tag": "Plivix Technologies · استوديو برمجيات",
-    "place": "نخدم العملاء حول العالم",
+    "place": "مقرّنا المملكة المتحدة · نخدم العملاء حول العالم",
     "studio": "الاستوديو",
     "connect": "تواصل",
     "contact": "اتصل بنا",

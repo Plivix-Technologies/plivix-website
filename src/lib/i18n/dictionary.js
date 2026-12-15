@@ -210,7 +210,7 @@ const en = {
   },
   footerV2: {
     "tag": "Plivix Technologies · Software studio",
-    "place": "Serving clients worldwide",
+    "place": "UK-based · serving clients worldwide",
     "studio": "Studio",
     "connect": "Connect",
     "contact": "Contact",
@@ -786,7 +786,7 @@ const bn = {
   },
   footerV2: {
     "tag": "Plivix Technologies · সফটওয়্যার স্টুডিও",
-    "place": "সারা বিশ্বের ক্লায়েন্টদের সেবা দিই",
+    "place": "যুক্তরাজ্যভিত্তিক · সারা বিশ্বের ক্লায়েন্টদের সেবা দিই",
     "studio": "স্টুডিও",
     "connect": "যুক্ত থাকুন",
     "contact": "যোগাযোগ",

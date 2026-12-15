@@ -28,7 +28,7 @@ export default function SiteFooter({ photos = [] }) {
   const settings = useSiteSettings();
   const lenis = useLenis();
   const socials = getSocialLinkEntries(settings?.socials || {});
-  const phones = []; // numbers hidden for now
+  const phones = settings?.phone ? [settings.phone] : [];
 
   const toTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -127,7 +127,7 @@ export default function SiteFooter({ photos = [] }) {
 
         <div className="mx-auto mt-[clamp(40px,5vw,64px)] flex max-w-[1240px] flex-wrap items-center justify-between gap-4 border-t border-white/10 px-[clamp(20px,5vw,72px)] py-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>© {new Date().getFullYear()} Plivix Technologies. {t("footerV2.rights")}</span>
+            <span className="normal-case tracking-[0.04em]">© {settings?.parent_company || "Ai tech & touch"}. {t("footerV2.rights")}</span>
             <Link href="/privacy" className="hover:text-white">
               {t("footerV2.privacy")}
             </Link>

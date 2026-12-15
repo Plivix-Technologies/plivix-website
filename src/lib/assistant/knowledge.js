@@ -45,7 +45,7 @@ export async function buildKnowledge() {
   const brand = en.pages?.about?.brand;
   add(
     "About Plivix",
-    `Plivix Technologies is a software studio that designs and builds ERP and business systems, websites, web apps, mobile apps, AI automation and data analytics, from the first call to launch day, for clients worldwide. The client owns the source code. ${clean(en.heroV2?.lead)}`
+    `Plivix Technologies is a UK-based software studio (Blackburn, Lancashire), part of ${settings?.parent_company || "Ai tech & touch"}. It designs and builds ERP and business systems, websites, web apps, mobile apps, AI automation and data analytics, from the first call to launch day, for clients worldwide. The client owns the source code. ${clean(en.heroV2?.lead)}`
   );
   if (brand)
     add(
@@ -56,7 +56,7 @@ export async function buildKnowledge() {
   const addr = clean(settings?.address);
   add(
     "Contact",
-    `Email ${settings?.contact_email || "contact@plivix-tech.com"}.${addr ? ` Office: ${addr}.` : ""} Use the contact form on the home page (Get a quote) to start a project; the team replies within one working day.`
+    `Email ${settings?.contact_email || "contact@plivix-tech.com"}.${settings?.phone ? ` Phone: ${settings.phone}.` : ""}${addr ? ` Office: ${addr}.` : ""} Use the contact form on the home page (Start a project) to begin; the team replies within one working day.`
   );
   const socials = Object.entries(settings?.socials || {}).filter(([, v]) => v);
   if (socials.length) add("Social links", socials.map(([k, v]) => `${k}: ${v}`).join(", "));

@@ -152,6 +152,14 @@ export default function ContactForm() {
             <a href={`mailto:${email}`} className="font-medium text-[var(--color-fg)] underline decoration-[var(--color-line-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]">
               {email}
             </a>
+            {site?.phone ? (
+              <>
+                <br />
+                <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} dir="ltr" className="mt-2 inline-block font-medium text-[var(--color-fg)] underline decoration-[var(--color-line-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]">
+                  {site.phone}
+                </a>
+              </>
+            ) : null}
           </p>
         </div>
 

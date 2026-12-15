@@ -204,7 +204,7 @@ export const zh = {
   },
   footerV2: {
     "tag": "Plivix Technologies · 软件工作室",
-    "place": "服务全球客户",
+    "place": "总部位于英国 · 服务全球客户",
     "studio": "工作室",
     "connect": "关注我们",
     "contact": "联系方式",

@@ -750,6 +750,11 @@ function MobileDrawer({ open, onClose, activeHref }) {
                   {settings.contact_email}
                 </a>
               ) : null}
+              {settings?.phone ? (
+                <a href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`} dir="ltr" className="-mt-4 block text-[15px] text-white/80 outline-none transition-colors hover:text-white focus-visible:underline">
+                  {settings.phone}
+                </a>
+              ) : null}
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-1.5">
                   {socials.map((l) => (

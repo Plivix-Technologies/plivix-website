@@ -179,6 +179,10 @@ export default async function RootLayout({ children }) {
               url: "https://www.plivix-tech.com",
               logo: "https://www.plivix-tech.com/icon-512.png",
               email: siteSettings.contact_email,
+              ...(siteSettings.phone ? { telephone: siteSettings.phone } : {}),
+              ...(siteSettings.parent_company
+                ? { parentOrganization: { "@type": "Organization", name: siteSettings.parent_company } }
+                : {}),
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "1A Edmundson Street",

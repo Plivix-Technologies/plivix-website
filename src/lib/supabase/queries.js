@@ -183,7 +183,8 @@ function mergeSiteSettings(row) {
   if (!String(merged.address || "").trim()) merged.address = defaultSiteSettings.address;
   if (/^remote\s*[·.-]\s*global$/i.test((merged.location_tagline || "").trim())) merged.location_tagline = "";
   if (/utc\+5/i.test(merged.hours || "")) merged.hours = "";
-  // Phone numbers are hidden on the public site for now (even if set in the CMS).
+  // Only the UK number (defaultSiteSettings.phone) is shown; the old
+  // per-country CMS numbers stay hidden.
   merged.phone_bd = "";
   merged.phone_pk = "";
   return merged;
