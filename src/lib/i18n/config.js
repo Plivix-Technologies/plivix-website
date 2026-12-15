@@ -1,4 +1,4 @@
-export const LOCALES = ["en", "bn", "ar", "zh"];
+export const LOCALES = ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "bg", "ro", "el", "bn", "ar", "zh"];
 /** Locales written right-to-left. */
 export const RTL_LOCALES = ["ar"];
 export const dirOf = (locale) => (RTL_LOCALES.includes(locale) ? "rtl" : "ltr");

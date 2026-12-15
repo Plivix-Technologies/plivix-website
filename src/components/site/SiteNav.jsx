@@ -104,6 +104,16 @@ function useActiveSection(enabled) {
 
 const LANGS = [
   { code: "en", short: "EN", label: "English" },
+  { code: "de", short: "DE", label: "Deutsch" },
+  { code: "fr", short: "FR", label: "Français" },
+  { code: "es", short: "ES", label: "Español" },
+  { code: "it", short: "IT", label: "Italiano" },
+  { code: "pt", short: "PT", label: "Português" },
+  { code: "nl", short: "NL", label: "Nederlands" },
+  { code: "pl", short: "PL", label: "Polski" },
+  { code: "bg", short: "BG", label: "Български" },
+  { code: "ro", short: "RO", label: "Română" },
+  { code: "el", short: "EL", label: "Ελληνικά" },
   { code: "bn", short: "বাং", label: "বাংলা" },
   { code: "ar", short: "ع", label: "العربية" },
   { code: "zh", short: "中", label: "中文" },
@@ -279,26 +289,28 @@ function LangMenu({ className = "" }) {
       </button>
 
       <div
-        className={`absolute right-1/2 top-[calc(100%+12px)] w-52 translate-x-1/2 origin-top plx-navglass rounded-2xl border border-white/[0.12] p-1.5 text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] transition-all duration-200 ${
+        className={`absolute right-1/2 top-[calc(100%+12px)] w-[340px] translate-x-1/2 origin-top plx-navglass rounded-2xl border border-white/[0.12] p-1.5 text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] transition-all duration-200 ${
           open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0"
         }`}
         
       >
-        {LANGS.map((l) => (
-          <button
-            key={l.code}
-            type="button"
-            lang={l.code}
-            onClick={() => {
-              setOpen(false);
-              if (l.code !== locale) setLocale(l.code);
-            }}
-            className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[13.5px] text-white/80 outline-none transition-colors hover:bg-white/[0.07] hover:text-white focus-visible:bg-white/[0.07]"
-          >
-            {l.label}
-            {l.code === locale ? <Check className="h-4 w-4" style={{ color: ACCENT }} aria-hidden /> : null}
-          </button>
-        ))}
+        <div className="grid grid-cols-2 gap-0.5">
+          {LANGS.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              lang={l.code}
+              onClick={() => {
+                setOpen(false);
+                if (l.code !== locale) setLocale(l.code);
+              }}
+              className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-start text-[13.5px] text-white/80 outline-none transition-colors hover:bg-white/[0.07] hover:text-white focus-visible:bg-white/[0.07]"
+            >
+              {l.label}
+              {l.code === locale ? <Check className="h-4 w-4 shrink-0" style={{ color: ACCENT }} aria-hidden /> : null}
+            </button>
+          ))}
+        </div>
         <div className="mx-2 my-1.5 h-px bg-white/[0.08]" />
         <div className="flex items-center justify-between px-3 py-1.5">
           <span className="text-[12px] text-white/45">{t("theme.label")}</span>
@@ -764,7 +776,7 @@ function MobileDrawer({ open, onClose, activeHref }) {
                   ))}
                 </div>
                 <div className="space-y-3 text-end">
-                  <div role="group" aria-label="Language" className="flex justify-end gap-3">
+                  <div role="group" aria-label="Language" className="ms-auto flex max-w-[170px] flex-wrap justify-end gap-x-3 gap-y-1.5">
                     {LANGS.map((l) => (
                       <button
                         key={l.code}

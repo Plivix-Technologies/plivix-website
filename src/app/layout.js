@@ -16,7 +16,7 @@ import Script from "next/script";
 
 // Body — clean, neutral, high legibility.
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext", "cyrillic", "greek"],
   variable: "--font-inter",
   display: "swap",
   weight: ["300", "400", "500", "600", "700"],
@@ -25,7 +25,7 @@ const inter = Inter({
 
 // Headings on the redesigned site: Outfit, a heavy geometric sans.
 const outfit = Outfit({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-outfit",
   display: "swap",
   weight: ["500", "600", "700", "800"],
@@ -41,7 +41,7 @@ const spaceGrotesk = Space_Grotesk({
 
 // Mono — developer vibe.
 const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext", "cyrillic", "greek"],
   variable: "--font-jetbrains",
   display: "swap",
   weight: ["400", "500", "600"],
@@ -174,7 +174,7 @@ export default async function RootLayout({ children }) {
                 "AI automation",
                 "Data analytics",
               ],
-              knowsLanguage: ["en", "bn", "ar", "zh"],
+              knowsLanguage: ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "bg", "ro", "el", "bn", "ar", "zh"],
               name: "Plivix Technologies",
               url: "https://www.plivix-tech.com",
               logo: "https://www.plivix-tech.com/icon-512.png",

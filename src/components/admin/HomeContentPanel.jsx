@@ -13,6 +13,16 @@ import { dictionaries } from "@/lib/i18n/dictionary";
 
 const LANGS = [
   { id: "en", label: "English" },
+  { id: "de", label: "Deutsch" },
+  { id: "fr", label: "Français" },
+  { id: "es", label: "Español" },
+  { id: "it", label: "Italiano" },
+  { id: "pt", label: "Português" },
+  { id: "nl", label: "Nederlands" },
+  { id: "pl", label: "Polski" },
+  { id: "bg", label: "Български" },
+  { id: "ro", label: "Română" },
+  { id: "el", label: "Ελληνικά" },
   { id: "bn", label: "বাংলা" },
   { id: "ar", label: "العربية", dir: "rtl" },
   { id: "zh", label: "中文" },

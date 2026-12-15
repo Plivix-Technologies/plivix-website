@@ -899,3 +899,8 @@ html[data-seen] [data-loader] { display: none !important; }
 :root[lang="ar"] { --font-heading: var(--font-arabic), var(--font-inter), sans-serif; }
 :root[lang="zh"] { --font-heading: var(--font-outfit), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 h1, h2, h3, .font-heading { font-family: var(--font-heading); }
+
+/* Bulgarian (Cyrillic) and Greek: Outfit has Latin letters only, so headings
+   use Inter, which covers both scripts, instead of mixing two fonts. */
+:root[lang="bg"],
+:root[lang="el"] { --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
