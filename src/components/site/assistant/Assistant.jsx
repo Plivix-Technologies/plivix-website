@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUp, ArrowUpRight, RotateCcw, X } from "lucide-react";
 import { BotAvatar } from "bot-avatars";
+import { GlassButton, GlassLayer } from "@/components/liquid-glass";
 import { useI18n } from "@/components/I18nProvider";
 import { useSiteSettings } from "@/components/SiteSettingsContext";
 import { EMAIL_RE, sendEnquiry } from "@/lib/site/sendEnquiry";
@@ -208,7 +209,9 @@ ${transcript}`,
             exit={reduce ? { opacity: 0 } : "exit"}
             className="relative flex h-[min(580px,calc(100svh-200px))] w-[min(392px,calc(100vw-32px))] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#0f0d14] text-white shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]"
             style={{ willChange: "clip-path" }}
+            data-glass-host
           >
+            <GlassLayer material="tinted" tint={0.88} blur={12} swell={false} pull={false} />
             {/* soft lavender light at the top */}
             <div
               aria-hidden
@@ -217,10 +220,7 @@ ${transcript}`,
             />
 
             {/* header */}
-            <motion.header variants={partV} className="relative flex items-center gap-3 px-4 pb-3 pt-4">
-              <div className="relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/[0.05] ring-1 ring-white/10">
-                <BotAvatar type={BOT} {...LOOK} size={32} state={busy ? "working" : "default"} paused={!busy} aria-hidden="true" />
-              </div>
+            <motion.header variants={partV} className="relative flex items-center gap-2 pb-3 pe-3 ps-5 pt-4">
               <div className="min-w-0 flex-1">
                 <p className="truncate font-[family-name:var(--font-heading)] text-[16px] font-semibold tracking-[-0.01em]">{t("assistant.name")}</p>
                 <p className="flex items-center gap-1.5 truncate text-[12px] text-white/50">
@@ -274,19 +274,19 @@ ${transcript}`,
             <div className="mx-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
             {/* messages; data-lenis-prevent lets the wheel scroll this list instead of the page */}
-            <div ref={list} data-lenis-prevent className="relative flex-1 overflow-y-auto overscroll-contain px-4 py-4" aria-live="polite">
+            <div ref={list} data-lenis-prevent className="relative flex-1 overflow-y-auto overscroll-contain px-4 pb-3 pt-2" aria-live="polite">
               {!msgs.length ? (
-                <motion.div variants={partV} className="flex h-full flex-col">
-                  <div className="flex flex-col items-center pb-5 pt-3 text-center">
-                    <div className="grid h-[104px] w-[104px] place-items-center">
-                      <BotAvatar type={BOT} {...LOOK} size={80} aria-hidden="true" />
+                <motion.div variants={partV} className="flex min-h-full flex-col justify-center">
+                  <div className="flex flex-col items-center pb-4 pt-1 text-center">
+                    <div className="grid h-[76px] w-[76px] place-items-center">
+                      <BotAvatar type={BOT} {...LOOK} size={68} state={busy ? "working" : "default"} paused={!busy} aria-hidden="true" />
                     </div>
-                    <p dir="auto" className="mt-3 max-w-[30ch] text-[15px] leading-relaxed text-white/80">
+                    <p dir="auto" className="mt-2 max-w-[30ch] text-[15px] leading-relaxed text-white/80">
                       {t("assistant.hello")}
                     </p>
                   </div>
                   {Array.isArray(suggestions) ? (
-                    <ul className="mt-auto space-y-2">
+                    <ul className="space-y-2">
                       {suggestions.map((s, i) => (
                         <motion.li
                           key={s}
@@ -298,8 +298,10 @@ ${transcript}`,
                             type="button"
                             onClick={() => ask(s)}
                             dir="auto"
-                            className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-start text-[14px] text-white/80 outline-none transition-[background-color,border-color,color,transform] duration-300 hover:-translate-y-0.5 hover:border-[#d4cbff]/40 hover:bg-[#d4cbff]/[0.07] hover:text-white focus-visible:ring-2 focus-visible:ring-[#d4cbff]"
+                            data-glass-host
+                            className="group relative flex w-full items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-start text-[14px] text-white/80 outline-none transition-[background-color,border-color,color,transform] duration-300 hover:-translate-y-0.5 hover:border-[#d4cbff]/40 hover:bg-[#d4cbff]/[0.07] hover:text-white focus-visible:ring-2 focus-visible:ring-[#d4cbff]"
                           >
+                            <GlassLayer material="tinted" pull={false} />
                             {s}
                             <ArrowUpRight className="h-4 w-4 shrink-0 text-white/35 transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#d4cbff] rtl:-scale-x-100" aria-hidden />
                           </button>
@@ -371,9 +373,10 @@ ${transcript}`,
                 e.preventDefault();
                 ask(input);
               }}
-              className="relative px-3 pb-3 pt-2"
+              className="relative px-3 pb-3 pt-1"
             >
-              <div className="flex items-center gap-2 rounded-[20px] border border-white/10 bg-white/[0.04] py-1.5 pe-1.5 ps-4 transition-[border-color,box-shadow] duration-300 focus-within:border-[#d4cbff]/50 focus-within:shadow-[0_0_0_4px_rgba(212,203,255,0.08)]">
+              <div data-glass-host className="relative flex items-center gap-2 rounded-[20px] border border-white/10 bg-white/[0.04] py-1.5 pe-1.5 ps-4 transition-[border-color,box-shadow] duration-300 focus-within:border-[#d4cbff]/50 focus-within:shadow-[0_0_0_4px_rgba(212,203,255,0.08)]">
+                <GlassLayer material="tinted" swell={false} pull={false} />
                 <input
                   ref={field}
                   value={input}
@@ -385,20 +388,18 @@ ${transcript}`,
                   className="min-w-0 flex-1 bg-transparent py-1.5 text-[14px] text-white placeholder:text-white/35"
                   style={{ outline: "none", boxShadow: "none" }}
                 />
-                <motion.button
+                <GlassButton
                   type="submit"
+                  size="sm"
+                  material="tinted"
                   disabled={!canSend}
                   aria-label={t("assistant.send")}
-                  animate={{ scale: canSend ? 1 : 0.88, opacity: canSend ? 1 : 0.35, rotate: canSend ? 0 : -45 }}
-                  whileHover={canSend ? { scale: 1.08 } : undefined}
-                  whileTap={canSend ? { scale: 0.92 } : undefined}
-                  transition={spring}
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#d4cbff] text-[#140f30] outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="w-8 shrink-0 !px-0 bg-[#d4cbff] text-[#140f30]"
                 >
                   <ArrowUp className="h-4 w-4" aria-hidden />
-                </motion.button>
+                </GlassButton>
               </div>
-              <p className="mt-2 px-2 text-center text-[11px] text-white/30">{t("assistant.note")}</p>
+              <p className="mt-1.5 px-2 text-center text-[11px] text-white/30">{t("assistant.note")}</p>
             </motion.form>
           </motion.section>
         ) : null}
@@ -417,8 +418,10 @@ ${transcript}`,
               exit={{ opacity: 0, x: 8, scale: 0.95 }}
               transition={spring}
               style={{ transformOrigin: "right center" }}
+              data-glass-host
               className="absolute end-[80px] top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full rounded-ee-md border border-white/10 bg-[#0f0d14] px-4 py-2.5 text-[13px] font-medium text-white shadow-[0_16px_40px_-16px_rgba(0,0,0,0.8)]"
             >
+              <GlassLayer material="tinted" pull={false} />
               {t("assistant.sub")} <span aria-hidden>👋</span>
             </motion.button>
           ) : null}

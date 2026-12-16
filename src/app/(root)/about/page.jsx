@@ -1,5 +1,11 @@
 import Link from "next/link";
 import { ABOUT_FAQ, COMPANY } from "@/lib/site/company";
+import {
+  GlassAccordion,
+  GlassAccordionContent,
+  GlassAccordionItem,
+  GlassAccordionTrigger,
+} from "@/components/liquid-glass/glass-accordion";
 
 /* About: plain, indexable HTML text (no images or sliders), the official
    company facts and an FAQ whose FAQPage schema matches the visible text
@@ -110,13 +116,24 @@ export default function AboutPage() {
           <h2 id="faq" className={H2}>
             Frequently asked questions
           </h2>
-          <div className="mt-8 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
-            {ABOUT_FAQ.map((f) => (
-              <div key={f.q} className="py-6">
-                <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-[var(--color-fg)]">{f.q}</h3>
-                <p className="mt-2 max-w-[68ch] text-[16px] leading-relaxed text-[var(--color-fg-muted)]">{f.a}</p>
-              </div>
-            ))}
+          {/* Glass tiles over a lavender panel (glass needs colour to bend).
+              keepMounted + hiddenUntilFound keep every answer in the HTML,
+              so crawlers read the same text as the FAQPage schema. */}
+          <div className="relative isolate mt-8 rounded-[28px] bg-[#d4cbff] p-[clamp(16px,3vw,40px)]">
+            <GlassAccordion
+              variant="tiles"
+              keepMounted
+              hiddenUntilFound
+              defaultValue={[ABOUT_FAQ[0].q]}
+              className="mx-auto max-w-[720px]"
+            >
+              {ABOUT_FAQ.map((f) => (
+                <GlassAccordionItem key={f.q} value={f.q}>
+                  <GlassAccordionTrigger>{f.q}</GlassAccordionTrigger>
+                  <GlassAccordionContent>{f.a}</GlassAccordionContent>
+                </GlassAccordionItem>
+              ))}
+            </GlassAccordion>
           </div>
         </section>
 

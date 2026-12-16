@@ -57,10 +57,18 @@ export function revealIn(scope, { start = "top 82%", stagger = 0.07 } = {}) {
   const els = gsap.utils.toArray("[data-reveal]", scope);
   if (!els.length) return;
   gsap.set(els, { y: 28, autoAlpha: 0 });
+  // Not `once: true`: a once-trigger kills itself while ScrollTrigger is
+  // refreshing (e.g. on a language switch), which crashes the refresh loop
+  // ("reading 'end'"). The triggers stay; each element is shown only once.
+  const shown = new WeakSet();
   ScrollTrigger.batch(els, {
     start,
-    once: true,
-    onEnter: (batch) => gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out", stagger, overwrite: true }),
+    onEnter: (batch) => {
+      const fresh = batch.filter((el) => !shown.has(el));
+      if (!fresh.length) return;
+      fresh.forEach((el) => shown.add(el));
+      gsap.to(fresh, { y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out", stagger, overwrite: true });
+    },
   });
 }
 

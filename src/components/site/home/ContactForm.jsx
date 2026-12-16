@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { Check } from "lucide-react";
+import { GlassActionButton } from "@/components/liquid-glass";
 import { useI18n } from "@/components/I18nProvider";
 import { useSiteSettings } from "@/components/SiteSettingsContext";
 import { Eyebrow, revealIn, SECTION_X, WRAP } from "../ui";
@@ -17,6 +18,10 @@ gsap.registerPlugin(useGSAP);
  * sender (sender template), with the same field names.
  */
 
+
+/* The page sweep after a sent enquiry, in Plivix colours: deep, vivid, light, pale. */
+const SWEEP_COLORS = ["#140f30", "#6d5bd0", "#b4a6ff", "#d4cbff"];
+const INVALID = "invalid";
 
 const EMPTY = { name: "", email: "", company: "", phone: "", service: "", message: "" };
 
@@ -108,17 +113,25 @@ export default function ContactForm() {
 
   const onChange = (e) => setData((d) => ({ ...d, [e.target.name]: e.target.value }));
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    if (!data.name || !data.email || !data.message) return;
+  const formRef = useRef(null);
+
+  /* The glass button runs the real send and shows it: pending, then sent.
+     The browser's own checks run first; a missing field stops it there. */
+  const send = async () => {
     setStatus({ loading: true, sent: false, error: "" });
-    try {
-      await sendEnquiry(data);
-      setStatus({ loading: false, sent: true, error: "" });
-      setData(EMPTY);
-    } catch {
-      setStatus({ loading: false, sent: false, error: t("contact.error") });
-    }
+    if (!formRef.current?.reportValidity()) throw new Error(INVALID);
+    await sendEnquiry(data);
+  };
+  const onSent = () => {
+    setStatus({ loading: false, sent: true, error: "" });
+    setData(EMPTY);
+  };
+  const onSendError = (err) =>
+    setStatus({ loading: false, sent: false, error: err?.message === INVALID ? "" : t("contact.error") });
+  // Enter in a field sends too, through the same button.
+  const onSubmit = (e) => {
+    e.preventDefault();
+    formRef.current?.querySelector("[data-glass-host]")?.click();
   };
 
   return (
@@ -180,7 +193,7 @@ export default function ContactForm() {
               </button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
+            <form ref={formRef} onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
               <Field label={t("contact.name")} name="name" value={data.name} onChange={onChange} required autoComplete="name" />
               <Field label={t("contact.email")} name="email" type="email" value={data.email} onChange={onChange} required autoComplete="email" placeholder="you@company.com" />
               <Field label={t("contact.company")} name="company" value={data.company} onChange={onChange} autoComplete="organization" />
@@ -193,24 +206,20 @@ export default function ContactForm() {
                 <Field label={t("contact.message")} name="message" as="textarea" placeholder={t("contact.placeholder")} value={data.message} onChange={onChange} required />
               </div>
 
-              <div className="space-y-3 pt-1 sm:col-span-2">
-                <button
-                  type="submit"
-                  disabled={status.loading}
-                  className="group flex h-14 w-full items-center justify-center gap-2 rounded-[14px] bg-[var(--color-accent)] text-[15px] font-semibold text-[var(--color-on-accent)] outline-none transition-[transform,filter] duration-200 hover:brightness-105 active:scale-[0.99] disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-[var(--color-fg)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-elev)]"
+              <div className="flex flex-col items-center gap-3 pt-1 sm:col-span-2">
+                <GlassActionButton
+                  size="lg"
+                  material="tinted"
+                  className="bg-[#c8bcff] text-[#0f0a1a]"
+                  pendingLabel={t("contact.sending")}
+                  successLabel={t("contact.sent")}
+                  errorLabel={t("contact.send")}
+                  onAction={send}
+                  onActionError={onSendError}
+                  sweep={{ from: "center", colors: SWEEP_COLORS, change: onSent }}
                 >
-                  {status.loading ? (
-                    <>
-                      <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden />
-                      {t("contact.sending")}
-                    </>
-                  ) : (
-                    <>
-                      {t("contact.send")}
-                      <ArrowRight className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" strokeWidth={2} aria-hidden />
-                    </>
-                  )}
-                </button>
+                  {t("contact.send")}
+                </GlassActionButton>
                 {status.error ? (
                   <p role="alert" className="text-center text-[14px] text-rose-600">
                     {status.error}

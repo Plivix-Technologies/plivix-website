@@ -173,7 +173,7 @@ export default function FounderBadge({ founder, team = [] }) {
           n: chars.length,
           duration: chars.length * 0.06,
           ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top 60%", once: true },
+          scrollTrigger: { trigger: root.current, start: "top 60%" },
           onUpdate: () => nameRef.current && (nameRef.current.textContent = chars.slice(0, Math.round(st.n)).join("")),
         });
       });

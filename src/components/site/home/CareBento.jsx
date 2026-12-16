@@ -31,7 +31,7 @@ export default function CareBento() {
           const body = row.querySelectorAll("[data-cell]");
           gsap.set(line, { scaleX: 0 });
           gsap.set(body, { y: 18, autoAlpha: 0 });
-          const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 85%", once: true } });
+          const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 85%" } });
           tl.to(line, { scaleX: 1, duration: 0.9, ease: "expo.out" }).to(body, { y: 0, autoAlpha: 1, duration: 0.7, ease: "expo.out", stagger: 0.06 }, "-=0.6");
         });
       });

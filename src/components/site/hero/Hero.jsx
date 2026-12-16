@@ -11,6 +11,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { SAMPLES } from "./samples";
 import Threads from "./Threads";
 import Image from "next/image";
+import { GlassButton } from "@/components/liquid-glass";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -408,19 +409,15 @@ export default function Hero({ photos = [] }) {
           {t("heroV2.sub")}
         </p>
         <div data-fade className="mt-[clamp(16px,2.6vh,28px)] flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-          <Link href="/#contact-form" className="group flex h-12 items-center gap-1 outline-none">
-            <span
-              className="plx-glassbtn flex h-full items-center rounded-full px-6 text-[14px] font-semibold transition-transform duration-300 group-hover:-translate-y-0.5 group-focus-visible:ring-2 group-focus-visible:ring-[var(--color-fg)]"
-            >
-              {t("heroV2.cta")}
-            </span>
-            <span
-              aria-hidden
-              className="plx-glassbtn flex aspect-square h-full items-center justify-center rounded-full transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1"
-            >
-              <ArrowRight className="h-[18px] w-[18px] transition-transform duration-300 group-hover:-rotate-45 rtl:-scale-x-100" strokeWidth={2} />
-            </span>
-          </Link>
+          <GlassButton
+            asChild
+            size="lg"
+            material="tinted"
+            icon={<ArrowRight className="rtl:-scale-x-100" strokeWidth={2} />}
+            className="bg-[#c8bcff] text-[#0f0a1a]"
+          >
+            <Link href="/#contact-form">{t("heroV2.cta")}</Link>
+          </GlassButton>
           <Link
             href="/#work"
             className="group flex items-center gap-1.5 rounded-full text-[14px] font-semibold text-[var(--color-fg)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"

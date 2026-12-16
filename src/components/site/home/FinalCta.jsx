@@ -41,7 +41,10 @@ export default function FinalCta() {
         });
 
         if (!Array.isArray(words) || words.length < 2) return;
-        const set = (s) => wordRef.current && (wordRef.current.textContent = s);
+        // the word span is keyed by locale, so this always writes into the current one
+        const el = wordRef.current;
+        const set = (s) => el && (el.textContent = s);
+        set(words[0]);
         const tw = gsap.timeline({ repeat: -1, paused: true });
         words.forEach((w, i) => {
           const cur = graphemes(w, locale);
@@ -62,7 +65,7 @@ export default function FinalCta() {
             onToggle: (s) => (s.isActive ? tw.play() : tw.pause()),
           },
         });
-        return () => set(words[0]);
+        return () => tw.kill();
       });
     },
     { scope: root, dependencies: [locale] }
@@ -101,7 +104,7 @@ export default function FinalCta() {
             <span className="block">
               {t("ctaV2.pre")}
               <span className="inline-block text-[#d4cbff] [will-change:transform]">
-                <span ref={wordRef}>{Array.isArray(words) ? words[0] : ""}</span>
+                <span key={locale} ref={wordRef}>{Array.isArray(words) ? words[0] : ""}</span>
                 <span aria-hidden className="ms-[0.04em] inline-block h-[0.78em] w-[0.05em] translate-y-[0.06em] bg-current motion-safe:animate-[plx-blink_1.05s_steps(1)_infinite]" />
               </span>
             </span>

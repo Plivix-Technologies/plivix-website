@@ -1,10 +1,17 @@
 {
-  "version": 1,
   "skills": {
+    "liquid-glass": {
+      "commit": "eb79ea775ff7f099145a2731c4468dc756337fbf",
+      "computedHash": "10482c48910afc98a3dde724ad2bc4510db19c51f8d133a20d663f05d36c51f9",
+      "skillPath": "skills/liquid-glass/SKILL.md",
+      "source": "bilalgursen/liquid-glass",
+      "sourceType": "github"
+    },
     "ui-ux-pro-max": {
+      "computedHash": "2e8a4e715881589f4c88a42c51840236c9a3ac426ebb48397a8447475f16d1f5",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
-      "computedHash": "6337038fe1fe6bbe1b9f252ab678ee575859190bab6f0f246f4061824eb40875"
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
