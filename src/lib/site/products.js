@@ -36,9 +36,9 @@ export const PRODUCTS = [
     ground: "#d4cbff",
     views: [
       { icon: "kanban", label: "Tasks", text: "See any list as a board, calendar, Gantt chart or table. Give each task an owner, a date and a priority.", image: tasksHome, alt: "Plivix Tasks home screen with recent work, an agenda and a personal task list" },
-      { icon: "chat", label: "Chat", text: "Channels, threads and direct messages, next to the work they are about.", image: tasksChat, alt: "A team channel in Plivix Tasks with a thread open beside it" },
-      { icon: "target", label: "Goals", text: "Set targets as a number, an amount of money, a yes or no, or a set of tasks, and watch them fill up.", image: tasksGoals, alt: "A goal in Plivix Tasks at 43 percent, with four targets below it" },
-      { icon: "brush", label: "Whiteboards", text: "Sketch an idea, then turn it into a task from the same board.", image: tasksWhiteboard, alt: "A whiteboard in Plivix Tasks with shapes joined by an arrow" },
+      { icon: "chat", label: "Chat", text: "Channels, threads and direct messages, next to the work they are about.", image: tasksChat, alt: "A team channel in Plivix Tasks with messages, replies and reactions" },
+      { icon: "target", label: "Goals", text: "Set targets as a number, an amount of money, a yes or no, or a set of tasks, and watch them fill up.", image: tasksGoals, alt: "Seven goals in Plivix Tasks, each with its progress and due date" },
+      { icon: "brush", label: "Whiteboards", text: "Sketch an idea, then turn it into a task from the same board.", image: tasksWhiteboard, alt: "A whiteboard in Plivix Tasks with coloured boxes joined by arrows" },
       { icon: "video", label: "Meetings", text: "Rooms for video calls and screen sharing, and a list of every meeting coming up.", image: tasksMeetings, alt: "Upcoming meetings in Plivix Tasks, with a button to join" },
       { icon: "phone", label: "On your phone", text: "The same lists, chat and tasks, with a bottom bar made for one hand.", image: tasksPhone, phone: true, alt: "A task list in Plivix Tasks on a phone" },
     ],
