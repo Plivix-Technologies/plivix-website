@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Check } from "@/components/site/icons";
@@ -210,6 +211,7 @@ export default function ContactForm() {
                 <GlassActionButton
                   size="lg"
                   material="tinted"
+                  aria-label={t("contact.send")}
                   className="bg-[#c8bcff] text-[#0f0a1a]"
                   pendingLabel={t("contact.sending")}
                   successLabel={t("contact.sent")}
@@ -229,6 +231,12 @@ export default function ContactForm() {
                     <span aria-hidden className="text-[var(--color-accent)]">*</span> {t("formV2.required")}
                   </p>
                 )}
+                <p className="text-center text-[12.5px] leading-relaxed text-[var(--color-fg-muted)]">
+                  {t("legal.formNotice")}{" "}
+                  <Link href="/privacy" className="underline underline-offset-4 hover:text-[var(--color-fg)]">
+                    {t("legal.privacy")}
+                  </Link>
+                </p>
               </div>
             </form>
           )}

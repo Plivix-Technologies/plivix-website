@@ -381,7 +381,7 @@ export default function Hero({ photos = [] }) {
                     className="group relative block aspect-[5/7] overflow-hidden rounded-[2px] outline-none [container-type:inline-size] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                     style={{ background: p.bg }}
                   >
-                    {p.title ? <span className="sr-only">{p.title}</span> : null}
+                    <span className="sr-only">{p.title || t("heroV2.work")}</span>
                     <span
                       aria-hidden
                       className="pointer-events-none absolute inset-0 text-[4.2cqw] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"

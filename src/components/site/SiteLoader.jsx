@@ -227,7 +227,7 @@ export default function SiteLoader() {
       {/* corner: studio line */}
       <div
         ref={meta}
-        className="absolute bottom-[clamp(20px,4vh,40px)] start-[clamp(20px,4vw,56px)] z-10 font-mono text-[11px] uppercase tracking-[0.16em] text-white/45"
+        className="absolute bottom-[clamp(20px,4vh,40px)] start-[clamp(20px,4vw,56px)] z-10 font-mono text-[11px] uppercase tracking-[0.16em] text-white/60"
         style={{ opacity: 0 }}
       >
         Plivix Technologies — United Kingdom

@@ -203,6 +203,9 @@ export const zh = {
     "msg": "发送消息"
   },
   footerV2: {
+    cookies: "Cookie",
+    refunds: "退款",
+    deleteData: "删除我的数据",
     "tag": "Plivix Technologies · 软件工作室",
     "place": "总部位于英国 · 服务全球客户",
     "studio": "工作室",
@@ -485,9 +488,12 @@ export const zh = {
     ],
   },
   legal: {
+    formNotice: "我们仅使用您的信息来回复您的咨询。",
+    aiNotice: "您输入的内容会发送给 OpenAI 以生成回复。",
+    consent: { text: "我们可以使用 Google Analytics 了解哪些页面被阅读吗？它会设置 Cookie。拒绝也不影响网站使用。", yes: "允许", no: "不，谢谢", settings: "Cookie 设置" },
     privacy: "隐私政策",
     terms: "服务条款",
-    updated: "最后更新：2026 年 12 月 15 日",
+    updated: "最后更新：2026 年 12 月 25 日",
   },
   notFound: { title: "页面未找到", text: "您访问的页面不存在或已被移动。", home: "返回首页" },
   pages: {

@@ -12,6 +12,10 @@ export default async function sitemap() {
     ["/contact", 0.8],
     ["/privacy", 0.2],
     ["/terms", 0.2],
+    ["/privacy/apps", 0.2],
+    ["/cookies", 0.1],
+    ["/refunds", 0.1],
+    ["/delete-account", 0.1],
   ].map(([path, priority]) => ({ url: BASE + path, lastModified: now, changeFrequency: "weekly", priority }));
 
   let projects = [];

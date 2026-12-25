@@ -315,7 +315,7 @@ function LangMenu({ className = "" }) {
         </div>
         <div className="mx-2 my-1.5 h-px bg-white/[0.08]" />
         <div className="flex items-center justify-between px-3 py-1.5">
-          <span className="text-[12px] text-white/45">{t("theme.label")}</span>
+          <span className="text-[12px] text-white/60">{t("theme.label")}</span>
           <div role="radiogroup" aria-label={t("theme.label")} className="flex rounded-full bg-white/[0.06] p-0.5">
             {THEMES.map(({ key, Icon }) => {
               const active = mounted && theme === key;
@@ -683,7 +683,7 @@ function MobileDrawer({ open, onClose, activeHref }) {
     initial: { opacity: 0, y: reduce ? 0 : 12 },
     animate: { opacity: 1, y: 0, transition: { duration: 0.6, ease, delay: reduce ? 0 : d } },
   });
-  const small = "text-[13px] text-white/45 outline-none transition-colors hover:text-white focus-visible:text-white";
+  const small = "text-[13px] text-white/60 outline-none transition-colors hover:text-white focus-visible:text-white";
 
   return createPortal(
     <AnimatePresence>
@@ -788,7 +788,7 @@ function MobileDrawer({ open, onClose, activeHref }) {
                         aria-label={l.label}
                         onClick={() => l.code !== locale && setLocale(l.code)}
                         className={`text-[13px] outline-none transition-colors focus-visible:underline ${
-                          locale === l.code ? "text-white underline decoration-[#d4cbff] underline-offset-4" : "text-white/45 hover:text-white"
+                          locale === l.code ? "text-white underline decoration-[#d4cbff] underline-offset-4" : "text-white/60 hover:text-white"
                         }`}
                       >
                         {l.short}
@@ -807,7 +807,7 @@ function MobileDrawer({ open, onClose, activeHref }) {
                           aria-label={t(`theme.${key}`)}
                           onClick={() => setTheme(key)}
                           suppressHydrationWarning
-                          className={`outline-none transition-colors focus-visible:text-white ${active ? "text-[#d4cbff]" : "text-white/40 hover:text-white"}`}
+                          className={`outline-none transition-colors focus-visible:text-white ${active ? "text-[#d4cbff]" : "text-white/60 hover:text-white"}`}
                         >
                           <Icon className="h-4 w-4" strokeWidth={1.8} aria-hidden />
                         </button>

@@ -2,7 +2,7 @@ import LegalPage from "@/components/LegalPage";
 
 export const metadata = {
   title: "Terms of Service — Plivix Technologies",
-  description: "The terms that apply to using the website of Plivix Technologies, part of Ai tech & touch (United Kingdom).",
+  description: "The terms that apply to using the website and apps of Plivix Technologies, part of Ai tech & touch (United Kingdom).",
   alternates: { canonical: "/terms" },
 };
 
@@ -17,8 +17,8 @@ const sections = [
   {
     h: { en: "This website", bn: "এই ওয়েবসাইট" },
     p: {
-      en: "The content on this site is general information about our work and services. It is not an offer and does not form a contract. The site's design, text and images belong to Ai tech & touch or are used with permission, and may not be copied without our consent.",
-      bn: "এই সাইটের কনটেন্ট আমাদের কাজ ও সার্ভিস সম্পর্কে সাধারণ তথ্য। এটি কোনো প্রস্তাব নয় এবং কোনো চুক্তি তৈরি করে না। সাইটের ডিজাইন, লেখা ও ছবি Ai tech & touch-এর মালিকানাধীন বা অনুমতি নিয়ে ব্যবহৃত, এবং আমাদের সম্মতি ছাড়া কপি করা যাবে না।",
+      en: "The content on this site is general information about our work and services. It is not an offer and does not form a contract. The site's design and text belong to Ai tech & touch. Images, product names and logos belong to us or to their owners. None of it may be copied without the owner's consent.",
+      bn: "এই সাইটের কনটেন্ট আমাদের কাজ ও সার্ভিস সম্পর্কে সাধারণ তথ্য। এটি কোনো প্রস্তাব নয় এবং কোনো চুক্তি তৈরি করে না। সাইটের ডিজাইন ও লেখা Ai tech & touch-এর। ছবি, পণ্যের নাম ও লোগো আমাদের বা সংশ্লিষ্ট মালিকের। মালিকের সম্মতি ছাড়া কিছুই কপি করা যাবে না।",
     },
   },
   {
@@ -29,10 +29,38 @@ const sections = [
     },
   },
   {
+    id: "apps",
+    h: { en: "Our apps", bn: "আমাদের অ্যাপ" },
+    p: {
+      en: "These terms also apply when you use Plivix Tasks, Plivix Monitor, PlivixERP or Plivix Mail. If your organisation has a written agreement with us, that agreement comes first.",
+      bn: "Plivix Tasks, Plivix Monitor, PlivixERP বা Plivix Mail ব্যবহার করলেও এই শর্তাবলি প্রযোজ্য। আপনার প্রতিষ্ঠানের সাথে আমাদের লিখিত চুক্তি থাকলে সেই চুক্তি আগে।",
+    },
+    list: {
+      en: [
+        "The apps are for work, and for people aged 18 or over.",
+        "Keep your password to yourself, and tell your administrator or us quickly if you think someone else has used your account.",
+        "Do not use the apps to break the law, send spam, upload harmful files, get into data that is not yours, or disturb the service for others.",
+        "What you or your organisation put into an app stays yours. We use it only to run the app for you.",
+        "An organisation that uses Plivix Monitor must tell its people clearly what is recorded, before it starts, and have a lawful reason for it. It may be used on work computers only, never in secret.",
+        "An organisation that keeps records about its staff, students, patients or children in PlivixERP is responsible for having the right to do so, including a parent's permission where the law asks for one.",
+        "We may suspend an account that breaks these terms or puts other people's data at risk. Where we can, we tell you first.",
+      ],
+      bn: [
+        "অ্যাপগুলো কাজের জন্য এবং ১৮ বছর বা তার বেশি বয়সীদের জন্য।",
+        "পাসওয়ার্ড কাউকে দেবেন না। অন্য কেউ আপনার অ্যাকাউন্ট ব্যবহার করেছে মনে হলে দ্রুত আপনার অ্যাডমিন বা আমাদের জানান।",
+        "আইন ভাঙতে, স্প্যাম পাঠাতে, ক্ষতিকর ফাইল আপলোড করতে, অন্যের তথ্যে ঢুকতে বা অন্যদের সেবা ব্যাহত করতে অ্যাপ ব্যবহার করবেন না।",
+        "আপনি বা আপনার প্রতিষ্ঠান অ্যাপে যা রাখেন তা আপনাদেরই থাকে। আমরা তা শুধু আপনাদের জন্য অ্যাপ চালাতে ব্যবহার করি।",
+        "Plivix Monitor ব্যবহারকারী প্রতিষ্ঠানকে শুরুর আগেই কর্মীদের স্পষ্টভাবে জানাতে হবে কী রেকর্ড হয়, এবং তার আইনি কারণ থাকতে হবে। এটি শুধু কাজের কম্পিউটারে ব্যবহার করা যাবে, কখনো গোপনে নয়।",
+        "কোনো প্রতিষ্ঠান PlivixERP-এ কর্মী, শিক্ষার্থী, রোগী বা শিশুদের তথ্য রাখলে, তা রাখার অধিকার নিশ্চিত করার দায়িত্ব সেই প্রতিষ্ঠানের, আইনে প্রয়োজন হলে অভিভাবকের অনুমতিসহ।",
+        "কোনো অ্যাকাউন্ট এই শর্ত ভাঙলে বা অন্যদের তথ্য ঝুঁকিতে ফেললে আমরা তা স্থগিত করতে পারি। সম্ভব হলে আগে জানাই।",
+      ],
+    },
+  },
+  {
     h: { en: "Projects", bn: "প্রজেক্ট" },
     p: {
-      en: "Every project is covered by its own written agreement, which sets out the scope, timeline, payments and ownership of the delivered work. Unless that agreement says otherwise, you own the source code once the project is handed over and paid for.",
-      bn: "প্রতিটি প্রজেক্টের নিজস্ব লিখিত চুক্তি থাকে, যেখানে স্কোপ, সময়সীমা, পেমেন্ট ও হস্তান্তরিত কাজের মালিকানা লেখা থাকে। চুক্তিতে ভিন্ন কিছু না থাকলে প্রজেক্ট হস্তান্তর ও পরিশোধের পর সোর্স কোডের মালিক আপনি।",
+      en: "Every project is covered by its own written agreement, which sets out the scope, timeline, payments and ownership of the delivered work. Unless that agreement says otherwise, you own the source code once the project is handed over and paid for. See also our [refund policy](/refunds).",
+      bn: "প্রতিটি প্রজেক্টের নিজস্ব লিখিত চুক্তি থাকে, যেখানে স্কোপ, সময়সীমা, পেমেন্ট ও হস্তান্তরিত কাজের মালিকানা লেখা থাকে। চুক্তিতে ভিন্ন কিছু না থাকলে প্রজেক্ট হস্তান্তর ও পরিশোধের পর সোর্স কোডের মালিক আপনি। আরও দেখুন [রিফান্ড নীতি](/refunds)।",
     },
   },
   {

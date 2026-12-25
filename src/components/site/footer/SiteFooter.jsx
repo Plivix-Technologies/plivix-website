@@ -9,6 +9,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { useSiteSettings } from "@/components/SiteSettingsContext";
 import { getSocialLinkEntries } from "@/lib/siteSocials";
 import { CtaPair } from "../ui";
+import { CookieSettingsButton } from "@/components/AnalyticsConsent";
 import DotWordmark from "./DotWordmark";
 
 /**
@@ -24,6 +25,14 @@ const STUDIO = [
   ["/#services", "services"],
   ["/about", "about"],
   ["/contact", "contact"],
+];
+
+const LEGAL = [
+  ["/privacy", "privacy"],
+  ["/terms", "terms"],
+  ["/cookies", "cookies"],
+  ["/refunds", "refunds"],
+  ["/delete-account", "deleteData"],
 ];
 
 export default function SiteFooter({ photos = [] }) {
@@ -60,12 +69,12 @@ export default function SiteFooter({ photos = [] }) {
               <Image src="/images/logo/logo-full-dark-theme.png" alt="Plivix" fill sizes="90px" className="object-contain object-left brightness-0 invert" />
             </span>
             <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/70">{t("footerV2.tag")}</p>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">{t("footerV2.place")}</p>
-            <p className="mt-6 max-w-[300px] text-[13.5px] leading-relaxed text-white/50">{t("footer.tagline")}</p>
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{t("footerV2.place")}</p>
+            <p className="mt-6 max-w-[300px] text-[13.5px] leading-relaxed text-white/65">{t("footer.tagline")}</p>
           </div>
 
           <nav aria-label={t("footerV2.studio")}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">{t("footerV2.studio")}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{t("footerV2.studio")}</p>
             <ul className="mt-4 space-y-2.5">
               {STUDIO.map(([href, key]) => (
                 <li key={href}>
@@ -78,7 +87,7 @@ export default function SiteFooter({ photos = [] }) {
           </nav>
 
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">{t("footerV2.connect")}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{t("footerV2.connect")}</p>
             <ul className="mt-4 space-y-2.5">
               {socials.map(({ key, label, href }) => (
                 <li key={key}>
@@ -97,7 +106,7 @@ export default function SiteFooter({ photos = [] }) {
           </div>
 
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">{t("footerV2.contact")}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{t("footerV2.contact")}</p>
             {/* the official company facts (lib/site/company.js), identical on every page */}
             <a href={COMPANY.emailHref} className="mt-4 block text-[15px] text-white outline-none hover:text-[#d4cbff] focus-visible:underline">
               {COMPANY.email}
@@ -126,20 +135,20 @@ export default function SiteFooter({ photos = [] }) {
           </div>
         </div>
 
-        <div className="mx-auto mt-[clamp(40px,5vw,64px)] flex max-w-[1240px] flex-wrap items-center justify-between gap-4 border-t border-white/10 px-[clamp(20px,5vw,72px)] py-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
-          <p dir="ltr" className="w-full normal-case tracking-[0.04em] text-white/55">
+        <div className="mx-auto mt-[clamp(40px,5vw,64px)] flex max-w-[1240px] flex-wrap items-center justify-between gap-4 border-t border-white/10 px-[clamp(20px,5vw,72px)] py-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
+          <p dir="ltr" className="w-full normal-case tracking-[0.04em] text-white/65">
             {COMPANY.name} · {COMPANY.address} ·{" "}
             <a href={COMPANY.phoneHref} className="hover:text-white">{COMPANY.phone}</a> ·{" "}
             <a href={COMPANY.emailHref} className="hover:text-white">{COMPANY.email}</a>
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="normal-case tracking-[0.04em]">© {settings?.parent_company || "Ai tech & touch"}. {t("footerV2.rights")}</span>
-            <Link href="/privacy" className="hover:text-white">
-              {t("footerV2.privacy")}
-            </Link>
-            <Link href="/terms" className="hover:text-white">
-              {t("footerV2.terms")}
-            </Link>
+            {LEGAL.map(([href, key]) => (
+              <Link key={href} href={href} className="outline-none hover:text-white focus-visible:underline">
+                {t(`footerV2.${key}`)}
+              </Link>
+            ))}
+            <CookieSettingsButton className="uppercase outline-none hover:text-white focus-visible:underline" />
           </div>
           <button type="button" onClick={toTop} className="flex items-center gap-1.5 uppercase outline-none hover:text-white focus-visible:underline">
             {t("footerV2.top")}
@@ -148,7 +157,7 @@ export default function SiteFooter({ photos = [] }) {
         </div>
 
         <DotWordmark className="h-[clamp(120px,22vw,330px)] w-full" />
-        <p className="pb-6 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">
+        <p className="pb-6 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
           <span dir="ltr">Plivix · /ˈplaɪ.vɪks/</span>
           <span aria-hidden className="mx-2">·</span>
           {t("formV2.say")}
