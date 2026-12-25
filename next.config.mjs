@@ -2,6 +2,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // the Docker image (own server) runs the small standalone build
+  output: process.env.VERCEL ? undefined : "standalone",
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],

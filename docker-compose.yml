@@ -1,0 +1,46 @@
+# plivix-tech.com on our own server (Dokploy, Compose service). Variables come from Dokploy's Environment tab.
+# SITE_HOST can be a test address first; www is the main address and the bare domain redirects to it.
+services:
+  plivix-site:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?}
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+        NEXT_PUBLIC_GSC_VERIFICATION: ${NEXT_PUBLIC_GSC_VERIFICATION:-}
+        NEXT_PUBLIC_EMAILJS_SERVICE_ID: ${NEXT_PUBLIC_EMAILJS_SERVICE_ID:-}
+        NEXT_PUBLIC_EMAILJS_TEMPLATE_OWNER: ${NEXT_PUBLIC_EMAILJS_TEMPLATE_OWNER:-}
+        NEXT_PUBLIC_EMAILJS_TEMPLATE_SENDER: ${NEXT_PUBLIC_EMAILJS_TEMPLATE_SENDER:-}
+        NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ${NEXT_PUBLIC_EMAILJS_PUBLIC_KEY:-}
+    env_file: [.env]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks: [dokploy-network]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.services.plivix-site.loadbalancer.server.port=3000
+      - traefik.http.routers.plivix-site.rule=Host(`${SITE_HOST:-www.plivix-tech.com}`)
+      - traefik.http.routers.plivix-site.entrypoints=websecure
+      - traefik.http.routers.plivix-site.tls.certresolver=letsencrypt
+      - traefik.http.routers.plivix-site.service=plivix-site
+      - traefik.http.middlewares.plivix-www.redirectregex.regex=^https://plivix-tech\.com(?::[0-9]+)?/(.*)
+      - traefik.http.middlewares.plivix-www.redirectregex.replacement=https://www.plivix-tech.com/$${1}
+      - traefik.http.middlewares.plivix-www.redirectregex.permanent=true
+      - traefik.http.routers.plivix-apex.rule=Host(`plivix-tech.com`)
+      - traefik.http.routers.plivix-apex.entrypoints=websecure
+      - traefik.http.routers.plivix-apex.tls.certresolver=letsencrypt
+      - traefik.http.routers.plivix-apex.middlewares=plivix-www
+      - traefik.http.routers.plivix-apex.service=plivix-site
+
+networks:
+  dokploy-network: { external: true }
