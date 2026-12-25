@@ -29,8 +29,9 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy (our own server)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site runs on the Plivix server through Dokploy: a Compose service on this repository, branch `main`, file
+`docker-compose.yml`. Its variables are in Dokploy's Environment tab (names in `docker-compose.yml`, plus the secret
+`SUPABASE_SERVICE_ROLE_KEY`, `PLIVIX_ADMIN_SECRET`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_EMBED_MODEL`).
+`SITE_HOST` puts it on a test address first. Vercel no longer builds this repository (`vercel.json`).
