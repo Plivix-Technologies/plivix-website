@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/site/icons";
 import { useI18n } from "@/components/I18nProvider";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);

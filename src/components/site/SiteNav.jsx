@@ -13,6 +13,7 @@ import { useSiteSettings } from "@/components/SiteSettingsContext";
 import { dirOf } from "@/lib/i18n/config";
 import { getSocialLinkEntries } from "@/lib/siteSocials";
 import {
+  Apps,
   ArrowRight,
   X,
   Briefcase,
@@ -25,7 +26,7 @@ import {
   Monitor,
   Moon,
   Sun,
-} from "lucide-react";
+} from "@/components/site/icons";
 import { useI18n } from "../I18nProvider";
 import { useTheme } from "../theme/ThemeProvider";
 
@@ -46,9 +47,10 @@ const ACCENT = "#d4cbff";
 const ACCENT_HOVER = "#ebe4ff";
 const ON_ACCENT = "#0f0a1a";
 
-// For now the site is one page: every link is a section of the home page.
+// Products is its own page; the other links are sections of the home page.
 const LINKS = [
   { href: "/", key: "home", Icon: House },
+  { href: "/products", key: "products", Icon: Apps },
   { href: "/#work", key: "work", Icon: Briefcase },
   { href: "/#services", key: "services", Icon: Layers },
   { href: "/#contact", key: "contact", Icon: Mail },

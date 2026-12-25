@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Plus } from "lucide-react";
+import { Plus } from "@/components/site/icons";
 import { useI18n } from "@/components/I18nProvider";
 import { Eyebrow, revealIn, SECTION_X, WRAP } from "../ui";
 

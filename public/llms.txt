@@ -18,7 +18,7 @@ This website, https://www.plivix-tech.com, is the official source of information
 ## Pages
 - About: https://www.plivix-tech.com/about
 - Services: https://www.plivix-tech.com/#services
-- Products: https://www.plivix-tech.com/#services
+- Products: https://www.plivix-tech.com/products
 - Contact: https://www.plivix-tech.com/contact
 - Work and case studies: https://www.plivix-tech.com/#work
 - Privacy policy: https://www.plivix-tech.com/privacy

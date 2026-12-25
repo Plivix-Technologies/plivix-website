@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUp, ArrowUpRight, RotateCcw, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, RotateCcw, X } from "@/components/site/icons";
 import { BotAvatar } from "bot-avatars";
 import { GlassButton, GlassLayer } from "@/components/liquid-glass";
 import { useI18n } from "@/components/I18nProvider";
