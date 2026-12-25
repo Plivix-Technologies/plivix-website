@@ -77,8 +77,12 @@ export default function AboutPage() {
           </p>
           <p>
             Every project is built around how your team actually works, and you own the full source code when we hand it over.
-            Alongside custom development, we offer ready-made business software: Plivix ERP, Plivix POS, Plivix HR and Plivix
-            Store, which can be set up quickly and tailored to your needs.
+            Alongside custom development, we offer four ready-made apps: Plivix Tasks, Plivix Monitor, PlivixERP and Plivix
+            Mail, which we set up and fit to the way you work.{" "}
+            <Link href="/products" className="font-medium text-[var(--color-fg)] underline decoration-[var(--color-accent)] underline-offset-4">
+              See the products
+            </Link>
+            .
           </p>
           <p>We work with businesses across the UK and internationally.</p>
           <p>Founded in 2025 by Obaid Ur Rahman Zia.</p>

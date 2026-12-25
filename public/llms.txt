@@ -11,7 +11,7 @@ This website, https://www.plivix-tech.com, is the official source of information
 - Founded: January 2025
 - Founder: Obaid Ur Rahman Zia
 - What we do: Custom ERP systems, websites, mobile apps and AI automation
-- Products: Plivix ERP, Plivix POS, Plivix HR, Plivix Store
+- Products: Plivix Tasks, Plivix Monitor, PlivixERP, Plivix Mail
 - Markets served: United Kingdom and international clients
 - Contact: contact@plivix-tech.com · +44 7878 361409
 
