@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Check } from "lucide-react";
+import { Check } from "@/components/site/icons";
 import { GlassActionButton } from "@/components/liquid-glass";
 import { useI18n } from "@/components/I18nProvider";
 import { useSiteSettings } from "@/components/SiteSettingsContext";

@@ -6,7 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useIntroDone } from "@/lib/site/intro";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/site/icons";
 import { useI18n } from "@/components/I18nProvider";
 import { SAMPLES } from "./samples";
 import Threads from "./Threads";

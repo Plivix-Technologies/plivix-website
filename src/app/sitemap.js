@@ -4,9 +4,10 @@ const BASE = "https://www.plivix-tech.com";
 
 export default async function sitemap() {
   const now = new Date();
-  // Home, About and Contact; the other old inner pages redirect to sections of the home page
+  // Home, Products, About and Contact; the other old inner pages redirect to sections of the home page
   const pages = [
     ["", 1.0],
+    ["/products", 0.9],
     ["/about", 0.8],
     ["/contact", 0.8],
     ["/privacy", 0.2],

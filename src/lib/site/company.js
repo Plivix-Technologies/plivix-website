@@ -27,7 +27,7 @@ export const COMPANY = {
   foundingDate: "2025-01",
   founder: "Obaid Ur Rahman Zia",
   whatWeDo: "Custom ERP systems, websites, mobile apps and AI automation",
-  products: ["Plivix ERP", "Plivix POS", "Plivix HR", "Plivix Store"],
+  products: ["Plivix Tasks", "Plivix Monitor", "PlivixERP", "Plivix Mail"],
   markets: "United Kingdom and international clients",
   description: "UK software company building custom ERP systems, websites, mobile apps and AI automation.",
 };
@@ -70,7 +70,7 @@ export const ABOUT_FAQ = [
   },
   {
     q: "What does Plivix Technologies do?",
-    a: "Plivix Technologies builds custom ERP systems, websites, mobile apps and AI automation, and offers ready-made software including Plivix ERP, POS, HR and Store.",
+    a: "Plivix Technologies builds custom ERP systems, websites, mobile apps and AI automation, and offers four ready-made apps: Plivix Tasks, Plivix Monitor, PlivixERP and Plivix Mail.",
   },
   {
     q: "Who founded Plivix Technologies?",

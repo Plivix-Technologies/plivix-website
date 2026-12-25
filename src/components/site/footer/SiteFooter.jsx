@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "@/components/site/icons";
 import { useLenis } from "lenis/react";
 import { COMPANY } from "@/lib/site/company";
 import { useI18n } from "@/components/I18nProvider";
@@ -19,6 +19,7 @@ import DotWordmark from "./DotWordmark";
 
 const STUDIO = [
   ["/", "home"],
+  ["/products", "products"],
   ["/#work", "work"],
   ["/#services", "services"],
   ["/about", "about"],
