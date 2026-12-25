@@ -10,7 +10,7 @@ import { markIntroDone } from "@/lib/site/intro";
 const SEEN_KEY = "plx_seen";
 const MIN_MS = 1600; // first visit when the 3D logo can't play: long enough for the logo and the words
 const MIN_MS_REPEAT = 650; // reloads in the same session: a quick beat, then the stairs
-const INTRO_SRC = "/images/logo/plivix-intro.mp4"; // 3.4s, 90 KB, rendered on the loader's own black
+const INTRO_SRC = "/images/logo/plivix-intro-800.mp4"; // 3.4s, 187 KB, rendered on the loader's own black
 const INTRO_START_MS = 3000; // not playing this long after play() (slow network): carry on without it
 const INTRO_CAP_MS = 10000; // a stalled video never holds the page longer than this
 const LOCKUP_HOLD_S = 1; // the finished logo stands still this long before the screen lifts
