@@ -17,8 +17,8 @@
 
   /* Foreground */
   --color-fg: #ededeb;
-  --color-fg-muted: #8a8a86;
-  --color-fg-subtle: #5a5a56;
+  --color-fg-muted: #9a9a95;
+  --color-fg-subtle: #858580;
 
   /* Brand accent — dark theme default: soft lavender */
   --color-accent: #d4cbff;
@@ -76,8 +76,8 @@
   --color-line: #1f1f1f;
   --color-line-strong: #2a2a2a;
   --color-fg: #ededeb;
-  --color-fg-muted: #8a8a86;
-  --color-fg-subtle: #5a5a56;
+  --color-fg-muted: #9a9a95;
+  --color-fg-subtle: #858580;
   --color-accent: #d4cbff;
   --color-accent-hover: #ebe4ff;
   --color-accent-soft: rgba(212, 203, 255, 0.16);
@@ -101,7 +101,7 @@
   --color-line-strong: #bfbeb6;
   --color-fg: #0c0c0c;
   --color-fg-muted: #5a5a56;
-  --color-fg-subtle: #9e9d96;
+  --color-fg-subtle: #6a6962;
   --color-accent: #2c2167;
   --color-accent-hover: #1f1749;
   --color-accent-soft: rgba(44, 34, 103, 0.12);

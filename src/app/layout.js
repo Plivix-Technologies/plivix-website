@@ -13,7 +13,7 @@ import { dirOf } from "@/lib/i18n/config";
 import { getHomeContent, getSiteSettings } from "@/lib/supabase/queries";
 import { COMPANY, organizationSchema } from "@/lib/site/company";
 import { sameAsFromSocials } from "@/lib/siteSocials";
-import Script from "next/script";
+import AnalyticsConsent from "@/components/AnalyticsConsent";
 
 // Body — clean, neutral, high legibility.
 const inter = Inter({
@@ -197,14 +197,10 @@ export default async function RootLayout({ children }) {
               </SmoothScroll>
             </LoadingProvider>
           </ThemeProvider>
+          {/* renders nothing unless NEXT_PUBLIC_GA_ID is set; loads analytics only after a yes */}
+          <AnalyticsConsent />
           </I18nProvider>
         </SiteSettingsProvider>
-        {process.env.NEXT_PUBLIC_GA_ID ? (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} strategy="lazyOnload" />
-            <Script id="ga" strategy="lazyOnload">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_ID}');`}</Script>
-          </>
-        ) : null}
       </body>
     </html>
   );

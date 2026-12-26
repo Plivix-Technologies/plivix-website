@@ -106,6 +106,9 @@ export const nl = {
     tagline: "ERP-, web-, mobiele en AI-software voor bedrijven wereldwijd."
   },
   footerV2: {
+    cookies: "Cookies",
+    refunds: "Terugbetaling",
+    deleteData: "Mijn gegevens verwijderen",
     tag: "Plivix Technologies · Softwarestudio",
     place: "Gevestigd in het VK · klanten wereldwijd",
     studio: "Studio",
@@ -145,7 +148,10 @@ export const nl = {
     drag: "Sleep om te ontdekken"
   },
   legal: {
-    updated: "Laatst bijgewerkt: 15 december 2026"
+    formNotice: "We gebruiken je gegevens alleen om je aanvraag te beantwoorden.",
+    aiNotice: "Wat je typt wordt naar OpenAI gestuurd om het antwoord te schrijven.",
+    consent: { text: "Mogen we Google Analytics gebruiken om te zien welke pagina's worden gelezen? Het plaatst cookies. De site werkt hetzelfde als je weigert.", yes: "Toestaan", no: "Nee, bedankt", settings: "Cookie-instellingen" },
+    updated: "Laatst bijgewerkt: 25 december 2026"
   },
   marquee: [
     "ERP",

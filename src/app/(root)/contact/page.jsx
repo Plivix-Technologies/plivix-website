@@ -1,4 +1,5 @@
 import ContactForm from "@/components/site/home/ContactForm";
+import ClickToLoadMap from "@/components/site/contact/ClickToLoadMap";
 import { COMPANY } from "@/lib/site/company";
 
 /* Contact: the official address, phone and email as plain text, a map of
@@ -34,6 +35,7 @@ const LABEL = "font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--col
 const LINK = "underline decoration-[var(--color-line-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]";
 // keyless Google Maps embed (www.google.com/maps?… refuses to be framed)
 const MAP = `https://maps.google.com/maps?q=${encodeURIComponent(`${COMPANY.street}, ${COMPANY.locality}, ${COMPANY.postcode}, ${COMPANY.country}`)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.address)}`;
 
 export default function ContactPage() {
   return (
@@ -83,13 +85,7 @@ export default function ContactPage() {
             </address>
 
             <div className="overflow-hidden rounded-[clamp(18px,2vw,26px)] border border-[var(--color-line)] bg-[var(--color-bg-elev)]">
-              <iframe
-                title={`Map: ${COMPANY.address}`}
-                src={MAP}
-                className="block h-[clamp(280px,32vw,420px)] w-full border-0"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+              <ClickToLoadMap title={`Map: ${COMPANY.address}`} src={MAP} href={MAP_LINK} />
             </div>
           </div>
         </div>

@@ -219,6 +219,9 @@ const en = {
     "msg": "Send a message"
   },
   footerV2: {
+    cookies: "Cookies",
+    refunds: "Refunds",
+    deleteData: "Delete my data",
     "tag": "Plivix Technologies · Software studio",
     "place": "UK-based · serving clients worldwide",
     "studio": "Studio",
@@ -501,9 +504,12 @@ const en = {
     ],
   },
   legal: {
+    formNotice: "We use your details only to answer your enquiry.",
+    aiNotice: "What you type is sent to OpenAI to write the reply.",
+    consent: { text: "May we use Google Analytics to see which pages are read? It sets cookies. The site works the same if you say no.", yes: "Allow", no: "No, thanks", settings: "Cookie settings" },
     privacy: "Privacy Policy",
     terms: "Terms of Service",
-    updated: "Last updated: 15 December 2026",
+    updated: "Last updated: 25 December 2026",
   },
   notFound: { title: "Page not found", text: "The page you are looking for does not exist or has moved.", home: "Back to home" },
   pages: {
@@ -795,6 +801,9 @@ const bn = {
     "msg": "মেসেজ পাঠান"
   },
   footerV2: {
+    cookies: "কুকি",
+    refunds: "রিফান্ড",
+    deleteData: "আমার তথ্য মুছুন",
     "tag": "Plivix Technologies · সফটওয়্যার স্টুডিও",
     "place": "যুক্তরাজ্যভিত্তিক · সারা বিশ্বের ক্লায়েন্টদের সেবা দিই",
     "studio": "স্টুডিও",
@@ -1077,9 +1086,12 @@ const bn = {
     ],
   },
   legal: {
+    formNotice: "আপনার তথ্য শুধু আপনার অনুসন্ধানের উত্তর দিতে ব্যবহার করি।",
+    aiNotice: "আপনার লেখা উত্তর তৈরির জন্য OpenAI-এ পাঠানো হয়।",
+    consent: { text: "কোন পেজ পড়া হয় তা দেখতে আমরা কি Google Analytics ব্যবহার করতে পারি? এটি কুকি রাখে। না বললেও সাইট একইভাবে চলবে।", yes: "অনুমতি দিন", no: "না, ধন্যবাদ", settings: "কুকি সেটিংস" },
     privacy: "গোপনীয়তা নীতি",
     terms: "সেবার শর্তাবলি",
-    updated: "সর্বশেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬",
+    updated: "সর্বশেষ হালনাগাদ: ২৫ ডিসেম্বর ২০২৬",
   },
   notFound: { title: "পেজ পাওয়া যায়নি", text: "আপনি যে পেজটি খুঁজছেন সেটি নেই অথবা সরানো হয়েছে।", home: "হোমে ফিরুন" },
   pages: {

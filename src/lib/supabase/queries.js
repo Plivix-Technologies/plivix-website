@@ -146,8 +146,14 @@ export async function getTeam() {
   return normalizeTeamRows(rows);
 }
 
+/* These three came with the first draft of the site, and nobody has confirmed
+   that they are real customers. UK law bans fake reviews, so they stay hidden
+   until Plivix confirms them: then remove the name here. */
+const UNCONFIRMED_AUTHORS = new Set(["Priya Shah", "Daniel Okoro", "Maya Al-Farsi"]);
+
 export async function getTestimonials() {
-  return query("testimonials", localTestimonials, { published: true });
+  const rows = await query("testimonials", localTestimonials, { published: true });
+  return rows.filter((r) => !UNCONFIRMED_AUTHORS.has(r.author));
 }
 
 export async function getPricingPlans() {

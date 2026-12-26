@@ -106,6 +106,9 @@ export const de = {
     tagline: "ERP-, Web-, Mobile- und KI-Software für Unternehmen weltweit."
   },
   footerV2: {
+    cookies: "Cookies",
+    refunds: "Erstattung",
+    deleteData: "Meine Daten löschen",
     tag: "Plivix Technologies · Software-Studio",
     place: "Sitz in UK · Kunden weltweit",
     studio: "Studio",
@@ -145,7 +148,10 @@ export const de = {
     drag: "Ziehen und entdecken"
   },
   legal: {
-    updated: "Zuletzt aktualisiert: 15. Dezember 2026"
+    formNotice: "Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten.",
+    aiNotice: "Ihre Eingaben werden an OpenAI gesendet, um die Antwort zu erstellen.",
+    consent: { text: "Dürfen wir mit Google Analytics sehen, welche Seiten gelesen werden? Dabei werden Cookies gesetzt. Die Website funktioniert auch, wenn Sie ablehnen.", yes: "Erlauben", no: "Nein, danke", settings: "Cookie-Einstellungen" },
+    updated: "Zuletzt aktualisiert: 25. Dezember 2026"
   },
   marquee: [
     "ERP",

@@ -106,6 +106,9 @@ export const es = {
     tagline: "Software ERP, web, móvil e IA para empresas de todo el mundo."
   },
   footerV2: {
+    cookies: "Cookies",
+    refunds: "Reembolsos",
+    deleteData: "Eliminar mis datos",
     tag: "Plivix Technologies · Estudio de software",
     place: "Con sede en el Reino Unido · clientes en todo el mundo",
     studio: "Estudio",
@@ -145,7 +148,10 @@ export const es = {
     drag: "Arrastre para explorar"
   },
   legal: {
-    updated: "Última actualización: 15 de diciembre de 2026"
+    formNotice: "Usamos tus datos solo para responder a tu consulta.",
+    aiNotice: "Lo que escribes se envía a OpenAI para redactar la respuesta.",
+    consent: { text: "¿Podemos usar Google Analytics para ver qué páginas se leen? Instala cookies. El sitio funciona igual si dices que no.", yes: "Permitir", no: "No, gracias", settings: "Configuración de cookies" },
+    updated: "Última actualización: 25 de diciembre de 2026"
   },
   marquee: [
     "ERP",

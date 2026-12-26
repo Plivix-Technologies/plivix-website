@@ -18,8 +18,15 @@ const sections = [
   {
     h: { en: "What we collect", bn: "আমরা কী তথ্য নিই" },
     p: {
-      en: "Contact form: your name, email, and optionally your company, phone number, the service you need and your message. AI assistant: the messages you type and, if you choose to share them, your name and email. Your language and theme choices are stored in your browser. If analytics is enabled, we also see basic usage data such as pages viewed, device type and approximate country.",
-      bn: "যোগাযোগ ফর্ম: আপনার নাম, ইমেইল এবং ঐচ্ছিকভাবে কোম্পানি, ফোন নম্বর, প্রয়োজনীয় সার্ভিস ও আপনার বার্তা। AI অ্যাসিস্ট্যান্ট: আপনার লেখা বার্তা এবং আপনি চাইলে আপনার নাম ও ইমেইল। আপনার ভাষা ও থিমের পছন্দ আপনার ব্রাউজারে রাখা হয়। অ্যানালিটিক্স চালু থাকলে পেজ ভিউ, ডিভাইসের ধরন ও আনুমানিক দেশের মতো সাধারণ তথ্যও দেখি।",
+      en: "Contact form: your name, email, and optionally your company, phone number, the service you need and your message. AI assistant: the messages you type and, if you choose to share them, your name and email. Your language and theme choices are stored in your browser. The contact page shows a Google map only after you press the button to load it; Google then receives your IP address and may set its own cookies. We do not use analytics at present. If we switch it on, it will run only if you agree. See the [cookie policy](/cookies).",
+      bn: "যোগাযোগ ফর্ম: আপনার নাম, ইমেইল এবং ঐচ্ছিকভাবে কোম্পানি, ফোন নম্বর, প্রয়োজনীয় সার্ভিস ও আপনার বার্তা। AI অ্যাসিস্ট্যান্ট: আপনার লেখা বার্তা এবং আপনি চাইলে আপনার নাম ও ইমেইল। আপনার ভাষা ও থিমের পছন্দ আপনার ব্রাউজারে রাখা হয়। যোগাযোগ পেজে Google ম্যাপ শুধু আপনি বোতাম চাপলে লোড হয়; তখন Google আপনার IP ঠিকানা পায় এবং নিজের কুকি রাখতে পারে। এখন আমরা অ্যানালিটিক্স ব্যবহার করি না। চালু করলে শুধু আপনার সম্মতিতে চলবে। দেখুন [কুকি নীতি](/cookies)।",
+    },
+  },
+  {
+    h: { en: "Our apps", bn: "আমাদের অ্যাপ" },
+    p: {
+      en: "Plivix Tasks, Plivix Monitor, PlivixERP and Plivix Mail collect different data from this website. What each app collects, why, and who can see it is in the [privacy notice for our apps](/privacy/apps).",
+      bn: "Plivix Tasks, Plivix Monitor, PlivixERP ও Plivix Mail এই ওয়েবসাইট থেকে আলাদা তথ্য নেয়। কোন অ্যাপ কী নেয়, কেন নেয় এবং কে দেখতে পারে, তা আছে [অ্যাপের গোপনীয়তা বিজ্ঞপ্তিতে](/privacy/apps)।",
     },
   },
   {
@@ -46,8 +53,23 @@ const sections = [
   {
     h: { en: "Your rights", bn: "আপনার অধিকার" },
     p: {
-      en: "You can ask to access, correct or delete your data, to restrict or object to how we use it, and to receive a copy of it. Write to contact@plivix-tech.com. If you are unhappy with how we handle your data, you can complain to the Information Commissioner's Office (ico.org.uk).",
-      bn: "আপনার তথ্য দেখতে, সংশোধন বা মুছে ফেলতে, এর ব্যবহার সীমিত করতে বা আপত্তি জানাতে এবং এর একটি কপি পেতে বলতে পারেন। contact@plivix-tech.com-এ লিখুন। আমাদের তথ্য ব্যবস্থাপনায় সন্তুষ্ট না হলে Information Commissioner's Office (ico.org.uk)-এ অভিযোগ করতে পারেন।",
+      en: "You can ask to access, correct or delete your data, to restrict or object to how we use it, and to receive a copy of it. Write to [contact@plivix-tech.com](mailto:contact@plivix-tech.com). We reply within one month, and it is free. How to have your data deleted is explained on [this page](/delete-account).",
+      bn: "আপনার তথ্য দেখতে, সংশোধন বা মুছে ফেলতে, এর ব্যবহার সীমিত করতে বা আপত্তি জানাতে এবং এর একটি কপি পেতে বলতে পারেন। [contact@plivix-tech.com](mailto:contact@plivix-tech.com)-এ লিখুন। আমরা এক মাসের মধ্যে উত্তর দিই, এবং এর জন্য কোনো খরচ নেই। তথ্য মুছে ফেলার উপায় [এই পেজে](/delete-account) আছে।",
+    },
+  },
+  {
+    id: "complaints",
+    h: { en: "Data protection complaints", bn: "তথ্য সুরক্ষা নিয়ে অভিযোগ" },
+    p: {
+      en: "If you are unhappy with how we handle your data, email [contact@plivix-tech.com](mailto:contact@plivix-tech.com) with the subject \"Data protection complaint\". We confirm that we have received it within 30 days, look into it without undue delay, and tell you the outcome. You can also complain to the Information Commissioner's Office at any time: [ico.org.uk](https://ico.org.uk/make-a-complaint/).",
+      bn: "আমরা যেভাবে আপনার তথ্য ব্যবহার করি তাতে সন্তুষ্ট না হলে \"Data protection complaint\" বিষয় লিখে [contact@plivix-tech.com](mailto:contact@plivix-tech.com)-এ ইমেইল করুন। ৩০ দিনের মধ্যে আমরা প্রাপ্তি নিশ্চিত করি, অযথা দেরি না করে বিষয়টি দেখি এবং ফলাফল জানাই। যেকোনো সময় Information Commissioner's Office-এও অভিযোগ করতে পারেন: [ico.org.uk](https://ico.org.uk/make-a-complaint/)।",
+    },
+  },
+  {
+    h: { en: "Children", bn: "শিশু" },
+    p: {
+      en: "This website and our apps are made for businesses and for people aged 18 or over. We do not knowingly collect data from children through this website. If you think a child has sent us their data, tell us and we will delete it.",
+      bn: "এই ওয়েবসাইট ও আমাদের অ্যাপ ব্যবসা এবং ১৮ বছর বা তার বেশি বয়সীদের জন্য। আমরা জেনেশুনে এই ওয়েবসাইটে শিশুদের তথ্য নিই না। কোনো শিশু আমাদের তথ্য পাঠিয়েছে মনে হলে জানান, আমরা মুছে ফেলব।",
     },
   },
   {

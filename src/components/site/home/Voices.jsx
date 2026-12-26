@@ -27,7 +27,10 @@ export default function Voices({ testimonials = [] }) {
   const quoteRef = useRef(null);
   const [i, setI] = useState(0);
 
-  useGSAP(() => scaleUp(root.current.querySelector("[data-scaleup]")), { scope: root, dependencies: [locale] });
+  useGSAP(() => {
+    // no section on the page when there are no reviews to show
+    if (root.current) scaleUp(root.current.querySelector("[data-scaleup]"));
+  }, { scope: root, dependencies: [locale] });
 
   const show = (n) => {
     if (n === i) return;

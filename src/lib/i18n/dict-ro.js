@@ -106,6 +106,9 @@ export const ro = {
     tagline: "Software ERP, web, mobil și AI pentru companii din întreaga lume."
   },
   footerV2: {
+    cookies: "Cookie-uri",
+    refunds: "Rambursări",
+    deleteData: "Șterge datele mele",
     tag: "Plivix Technologies · Studio de software",
     place: "Cu sediul în Marea Britanie · clienți din întreaga lume",
     studio: "Studio",
@@ -145,7 +148,10 @@ export const ro = {
     drag: "Trageți pentru a explora"
   },
   legal: {
-    updated: "Ultima actualizare: 15 decembrie 2026"
+    formNotice: "Folosim datele tale doar pentru a răspunde solicitării tale.",
+    aiNotice: "Ce scrii este trimis către OpenAI pentru a redacta răspunsul.",
+    consent: { text: "Putem folosi Google Analytics ca să vedem ce pagini sunt citite? Plasează cookie-uri. Site-ul funcționează la fel dacă refuzi.", yes: "Permite", no: "Nu, mulțumesc", settings: "Setări cookie-uri" },
+    updated: "Ultima actualizare: 25 decembrie 2026"
   },
   marquee: [
     "ERP",

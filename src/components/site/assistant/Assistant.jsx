@@ -385,7 +385,7 @@ ${transcript}`,
                   dir="auto"
                   placeholder={t("assistant.placeholder")}
                   aria-label={t("assistant.placeholder")}
-                  className="min-w-0 flex-1 bg-transparent py-1.5 text-[14px] text-white placeholder:text-white/35"
+                  className="min-w-0 flex-1 bg-transparent py-1.5 text-[14px] text-white placeholder:text-white/55"
                   style={{ outline: "none", boxShadow: "none" }}
                 />
                 <GlassButton
@@ -399,7 +399,12 @@ ${transcript}`,
                   <ArrowUp className="h-4 w-4" aria-hidden />
                 </GlassButton>
               </div>
-              <p className="mt-1.5 px-2 text-center text-[11px] text-white/30">{t("assistant.note")}</p>
+              <p className="mt-1.5 px-2 text-center text-[11px] leading-snug text-white/60">
+                {t("assistant.note")} {t("legal.aiNotice")}{" "}
+                <a href="/privacy" className="underline underline-offset-2 outline-none hover:text-white focus-visible:text-white">
+                  {t("legal.privacy")}
+                </a>
+              </p>
             </motion.form>
           </motion.section>
         ) : null}

@@ -71,11 +71,11 @@ export default function ProcessLine({ photos = [] }) {
           <div data-reveal className="flex gap-10 md:justify-self-end">
             <div>
               <p className="text-[clamp(40px,4.4vw,60px)] font-medium leading-none tracking-[-0.04em] text-[#d4cbff]">{String(n).padStart(2, "0")}</p>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">{t("processV2.count")}</p>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{t("processV2.count")}</p>
             </div>
             <div>
               <p className="text-[clamp(40px,4.4vw,60px)] font-medium leading-none tracking-[-0.04em]">{t("processV2.weeks")}</p>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">{t("processV2.total")}</p>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{t("processV2.total")}</p>
             </div>
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function ProcessLine({ photos = [] }) {
                   className="relative grid origin-top overflow-hidden rounded-[clamp(22px,2.4vw,32px)] border border-white/[0.08] bg-[#1e1844] md:min-h-[min(62vh,520px)] md:grid-cols-[1fr_1.05fr]"
                 >
                   <div className="flex flex-col p-[clamp(24px,3.4vw,52px)]">
-                    <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
+                    <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
                       <span>
                         {t("processV2.step")} {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
                       </span>
