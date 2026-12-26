@@ -45,7 +45,7 @@ const sections = [
         "While you run the timer, at any hour, it records worked time, active and idle time, the programs and website addresses you use, and a picture of your screen from time to time. When the timer is stopped, none of this is recorded.",
         "It shows whether your work computer is online. An authorised manager can view the screen or give remote help; you see a notice on your computer while this happens, and it is logged.",
         "It does not record your webcam, your microphone or what you type.",
-        "You can see all of your own data. Managers see only their own teams, and the Owner sees everyone. Each view of a screenshot or a live screen is logged.",
+        "You can see all of your own data. Managers see only the teams or people the Owner has given them, which can be everyone. The Owner sees everyone. Each view of a screenshot or a live screen is logged.",
         "The time recorded on a task can be shown on that task in Plivix Tasks, to the people who can open it.",
         "Screenshots are deleted automatically, after 30 days unless your organisation has set another period. Logs of remote sessions are deleted after a year unless another period is set. Time records are kept for as long as payroll and accounting need them.",
         "The lawful basis Plivix relies on for its own team is legitimate interests: fair time records, security and remote support. You can object at any time.",
